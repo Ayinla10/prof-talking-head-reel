@@ -12,7 +12,16 @@ The look comes from a CyberM news-explainer reel the user picked, then corrected
 - Captions: 2-3 words at a time, Montserrat 800, 68 px, white with a 12 px navy stroke, centred at top 1560, key
   words in gold (#FFB44A). Each word pops in (opacity, y 14, scale 0.92 -> 1, 0.14 s, 0.06 s stagger).
 - Cutting: jump cuts on every pause, 1.15x speed, no ad-libs. Voice: highpass 90 Hz + afftdn + loudnorm.
-- Ending: a comment or share prompt card while the speaker asks, then a full-screen brand card (signature,
+- Full-screen stories and the end card sit on a GLASSY WHITE stage, never a brand-colour background (user rule,
+  2026-12-17): white-to-#E7ECF5 gradient, two or three soft brand-colour light blobs drifting slowly, and one big
+  frosted glass panel (left 40, top 80, 1000x1430, radius 60, white 82%->42% gradient, 2 px white border,
+  backdrop blur 34 px, soft navy shadow). Titles navy #0A0F3C with the key word in gold or red; kicker in gold.
+  Every element is in the brand colours. Copy the `.gbg` block from `examples/hot-room/compositions/st1-heat.html`.
+- Graphics must look real and premium, not clip-art: gradients and a light source on every object, soft contact
+  shadows, glass reflections, real-device detail (phone with titanium edge, island and status bar; laptop with
+  aluminium base; server racks with vents and glowing LEDs; a breaker panel with hazard stripe). No cartoon people:
+  show a person as an avatar card, a hand action as the object moving (a lever dropping).
+- Ending: a comment or share prompt card while the speaker asks, then a full-screen brand card (navy signature,
   one-line takeaway, a button that a cursor clicks).
 
 ## Layout rules the user set (do not break)

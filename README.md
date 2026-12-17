@@ -34,7 +34,8 @@ about Ghana's MTN outage into a 1:37 reel with proofs from Citi Newsroom and Gra
   zooms into each highlighted line with the source and date. If the source says something different from you,
   it tells you instead of faking it.
 - **Cards and stories:** animated cards sit above your head. Analogies become full-screen animated stories while
-  your voice carries on. The video ends on a comment prompt and a branded end card.
+  your voice carries on, on a glassy white stage with realistic, shaded graphics in your brand colours. The video
+  ends on a comment prompt and a branded end card.
 - **Delivery:** a full-quality MP4, a phone preview under 30 MB, and a note listing every flag plus a step-by-step
   check with exact time codes.
 

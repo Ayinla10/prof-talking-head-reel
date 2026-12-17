@@ -18,3 +18,7 @@
 - The music bed must stay around -31 LUFS before the final -14.5 LUFS normalise, or it fights the voice.
 - Loud short sounds (click-soft, sparkle) show up in the screech scan as +25 dB windows; they are fine if under
   0.5-1.2 s, but keep clicks at volume 0.18-0.3.
+- The user rejected navy brand-colour backgrounds on full-screen scenes and flat cartoon shapes: use the glassy
+  white stage and realistic, shaded objects (see style.md). On white, a white flash does nothing: flash a warm tint.
+- A `fromTo` with `repeat` ends on its TO state after any fade you put earlier; `set` the element hidden after the
+  repeat finishes. Water or overlays that slide in from below must start fully off-frame (check frame 0 of the scene).

@@ -1,107 +1,198 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; overflow: hidden; }
-    #st2-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #2e4573 0%, #1d2f57 45%, #0a0f3c 100%); }
-    #st2-lines { position: absolute; inset: -200px; opacity: 0.07; background-image: repeating-linear-gradient(115deg, #fff 0 2px, transparent 2px 46px); }
-    .kick { position: absolute; left: 0; top: 130px; width: 1080px; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: 0.14em; color: #b9c6e6; }
-    .ttl { position: absolute; left: 0; top: 190px; width: 1080px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 150px; line-height: 0.95; color: #ffb44a; white-space: nowrap; }
-    .bad { color: #ff6b5a; }
-    .num { position: absolute; left: 60px; top: 1420px; width: 960px; display: flex; justify-content: center; gap: 30px; }
-    .dot { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+    .gbg { position: absolute; inset: 0; background: linear-gradient(165deg, #ffffff 0%, #f3f6fb 48%, #e7ecf5 100%); overflow: hidden; }
+    .gbg .bl { position: absolute; border-radius: 50%; }
+    .gbg .glass { position: absolute; left: 40px; top: 80px; width: 1000px; height: 1430px; border-radius: 60px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(255, 255, 255, 0.6) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.95); box-shadow: 0 50px 110px rgba(46, 69, 115, 0.16), inset 0 2px 0 #fff, inset 0 -30px 60px rgba(46, 69, 115, 0.05);
+      backdrop-filter: blur(34px); -webkit-backdrop-filter: blur(34px); }
+    .gbg .sheen { position: absolute; left: 40px; top: 80px; width: 1000px; height: 520px; border-radius: 60px 60px 0 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)); }
+    .st2-kick { position: absolute; left: 0; top: 140px; width: 1080px; text-align: center; font-weight: 800; font-size: 38px; letter-spacing: 0.16em; color: #c77417; }
+    .st2-ttl { position: absolute; left: 0; top: 196px; width: 1080px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 150px; line-height: 0.95;
+      color: #0a0f3c; white-space: nowrap; }
+    .st2-ttl em { font-style: normal; color: #c77417; }
+    .st2-bad em { color: #d93a2b; }
+    .st2-num { position: absolute; left: 60px; top: 1430px; width: 960px; display: flex; justify-content: center; gap: 26px; }
+    .st2-dot { width: 22px; height: 22px; border-radius: 11px; background: rgba(10, 15, 60, 0.14); }
     /* A: the one person */
     #st2-a { position: absolute; inset: 0; }
-    #st2-person { position: absolute; left: 370px; top: 470px; width: 340px; height: 460px; }
-    .pw { position: absolute; height: 76px; padding: 0 22px; border-radius: 18px; background: #fff; color: #0a0f3c; font-family: "Courier New", monospace; font-weight: 700; font-size: 40px; line-height: 76px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3); white-space: nowrap; }
-    #st2-plane { position: absolute; left: 0; top: 420px; width: 260px; height: 140px; }
-    #st2-biz { position: absolute; left: 90px; top: 1000px; width: 900px; display: flex; justify-content: space-between; }
-    .biz { width: 200px; height: 200px; border-radius: 30px; background: #fff; position: relative; }
-    .biz svg { width: 200px; height: 200px; }
-    .biz span { position: absolute; left: 0; top: 210px; width: 200px; text-align: center; color: #fff; font-weight: 800; font-size: 28px; }
-    .stop { position: absolute; left: 30px; top: 70px; width: 140px; height: 60px; border-radius: 12px; background: #d93a2b; color: #fff; font-weight: 800; font-size: 28px; line-height: 60px; text-align: center; opacity: 0; }
+    #st2-person { position: absolute; left: 330px; top: 430px; width: 420px; height: 500px; border-radius: 40px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7)); border: 2px solid #fff;
+      box-shadow: 0 34px 70px rgba(46, 69, 115, 0.22), inset 0 2px 0 #fff; }
+    #st2-av { position: absolute; left: 110px; top: 44px; width: 200px; height: 200px; border-radius: 50%; overflow: hidden;
+      background: linear-gradient(160deg, #4a67a3 0%, #2e4573 60%, #1d2f57 100%); box-shadow: 0 12px 28px rgba(46, 69, 115, 0.35), 0 0 0 8px #fff, 0 0 0 10px #e3e8f2; }
+    #st2-nm { position: absolute; left: 0; top: 284px; width: 420px; text-align: center; font-weight: 800; font-size: 34px; color: #0a0f3c; }
+    #st2-rl { position: absolute; left: 0; top: 336px; width: 420px; text-align: center; font-weight: 600; font-size: 28px; color: #6b7aa0; }
+    #st2-key { position: absolute; left: 95px; top: 400px; width: 230px; height: 64px; border-radius: 32px; background: linear-gradient(180deg, #e39a3c, #b8650f);
+      color: #fff; font-weight: 800; font-size: 26px; line-height: 64px; text-align: center; letter-spacing: 0.06em; box-shadow: 0 10px 22px rgba(199, 116, 23, 0.4), inset 0 2px 0 rgba(255,255,255,0.35); }
+    .st2-pw { position: absolute; height: 78px; padding: 0 26px 0 76px; border-radius: 39px; color: #0a0f3c; font-weight: 800; font-size: 34px; line-height: 78px; letter-spacing: 0.12em;
+      background: linear-gradient(180deg, #ffffff, #f0f3f9); border: 2px solid #fff; box-shadow: 0 16px 32px rgba(46, 69, 115, 0.2); white-space: nowrap; }
+    .st2-pw svg { position: absolute; left: 20px; top: 17px; width: 44px; height: 44px; }
+    #st2-plane { position: absolute; left: 0; top: 400px; width: 330px; height: 150px; overflow: visible; }
+    #st2-biz { position: absolute; left: 80px; top: 990px; width: 920px; display: flex; justify-content: space-between; }
+    .st2-tile { width: 206px; height: 206px; border-radius: 40px; position: relative;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.72)); border: 2px solid #fff; box-shadow: 0 24px 48px rgba(46, 69, 115, 0.2), inset 0 2px 0 #fff; }
+    .st2-tile svg { position: absolute; left: 43px; top: 34px; width: 120px; height: 120px; }
+    .st2-tile span { position: absolute; left: 0; top: 222px; width: 206px; text-align: center; color: #0a0f3c; font-weight: 800; font-size: 26px; letter-spacing: 0.06em; }
+    .st2-stop { position: absolute; left: 23px; top: 148px; width: 160px; height: 46px; border-radius: 23px; background: linear-gradient(180deg, #ef5442, #c92a1c);
+      color: #fff; font-weight: 800; font-size: 22px; line-height: 46px; text-align: center; letter-spacing: 0.08em; opacity: 0; box-shadow: 0 8px 18px rgba(217, 58, 43, 0.4); }
     /* B: the one phone */
     #st2-b { position: absolute; inset: 0; opacity: 0; }
-    #st2-phone { position: absolute; left: 300px; top: 420px; width: 480px; height: 860px; border-radius: 64px; background: #05081f; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), inset 0 0 0 3px #3a4a78; }
-    #st2-scr { position: absolute; left: 20px; top: 20px; width: 440px; height: 820px; border-radius: 46px; overflow: hidden; background: #eef3fb; }
-    #st2-bar { position: absolute; left: 0; top: 0; width: 440px; height: 130px; background: #1f8a4c; color: #fff; font-weight: 800; font-size: 36px; padding: 66px 0 0 30px; }
-    .ct { position: absolute; left: 20px; width: 400px; height: 110px; border-radius: 20px; background: #fff; box-shadow: 0 4px 10px rgba(10, 15, 60, 0.08); }
-    .ct i { position: absolute; left: 18px; top: 18px; width: 74px; height: 74px; border-radius: 50%; background: #b9c6e6; }
-    .ct b { position: absolute; left: 108px; top: 22px; font-size: 32px; font-weight: 800; color: #0a0f3c; white-space: nowrap; }
-    .ct em { position: absolute; left: 108px; top: 64px; font-style: normal; font-size: 28px; font-weight: 600; color: #6b7aa0; white-space: nowrap; }
-    #st2-water { position: absolute; left: -40px; top: 1360px; width: 1160px; height: 600px; }
-    .drop { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #7cc4ff; opacity: 0; }
-    .gone { position: absolute; top: 760px; width: 110px; height: 110px; opacity: 0; }
+    #st2-phone { position: absolute; left: 300px; top: 400px; width: 480px; height: 900px; border-radius: 76px;
+      background: linear-gradient(135deg, #f2f4f8 0%, #a9b0bd 22%, #dfe3ea 48%, #8e96a5 78%, #e9ecf1 100%);
+      box-shadow: 0 50px 90px rgba(10, 15, 60, 0.35), 0 10px 20px rgba(10, 15, 60, 0.2); }
+    #st2-bez { position: absolute; left: 8px; top: 8px; width: 464px; height: 884px; border-radius: 68px; background: #07080c; }
+    #st2-scr { position: absolute; left: 22px; top: 22px; width: 436px; height: 856px; border-radius: 56px; overflow: hidden; background: #f2f5fa; }
+    #st2-isl { position: absolute; left: 168px; top: 16px; width: 100px; height: 32px; border-radius: 16px; background: #000; z-index: 3; }
+    #st2-sb { position: absolute; left: 0; top: 0; width: 436px; height: 60px; z-index: 2; color: #fff; font-weight: 700; font-size: 22px; }
+    #st2-sb b { position: absolute; left: 46px; top: 18px; }
+    #st2-sb i { position: absolute; right: 40px; top: 22px; width: 44px; height: 18px; border-radius: 5px; border: 2px solid #fff; }
+    #st2-sb i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 30px; height: 10px; border-radius: 2px; background: #fff; }
+    #st2-bar { position: absolute; left: 0; top: 0; width: 436px; height: 150px; background: linear-gradient(180deg, #1f9a56, #157a42); color: #fff; font-weight: 800; font-size: 32px; padding: 86px 0 0 34px; box-sizing: border-box; }
+    .st2-ct { position: absolute; left: 18px; width: 400px; height: 116px; border-radius: 22px; background: #fff; box-shadow: 0 6px 16px rgba(10, 15, 60, 0.08); }
+    .st2-ct i { position: absolute; left: 18px; top: 20px; width: 76px; height: 76px; border-radius: 50%; color: #fff; font-style: normal; font-weight: 800; font-size: 30px; line-height: 76px; text-align: center; }
+    .st2-ct b { position: absolute; left: 110px; top: 24px; font-size: 28px; font-weight: 800; color: #0a0f3c; white-space: nowrap; }
+    .st2-ct em { position: absolute; left: 110px; top: 64px; font-style: normal; font-size: 24px; font-weight: 600; color: #6b7aa0; white-space: nowrap; }
+    .st2-ct u { position: absolute; right: 18px; top: 26px; text-decoration: none; font-size: 20px; font-weight: 700; color: #1f9a56; }
+    #st2-water { position: absolute; left: -40px; top: 1300px; width: 1160px; height: 660px; overflow: visible; }
+    .st2-drop { position: absolute; width: 34px; height: 44px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: linear-gradient(160deg, #cfe9ff, #3a8ee8); opacity: 0; }
+    .st2-gone { position: absolute; top: 760px; width: 120px; height: 120px; opacity: 0; overflow: visible; }
     /* C: the one laptop */
     #st2-c { position: absolute; inset: 0; opacity: 0; }
-    #st2-lap { position: absolute; left: 140px; top: 520px; width: 800px; height: 560px; }
-    .fold { position: absolute; width: 160px; text-align: center; color: #0a0f3c; font-weight: 800; font-size: 28px; }
-    .fold svg { width: 120px; height: 96px; }
-    #st2-nob { position: absolute; left: 300px; top: 1130px; width: 480px; height: 96px; border-radius: 20px; background: #d93a2b; color: #fff; text-align: center; font-weight: 800; font-size: 44px; line-height: 96px; }
-    #st2-boom { position: absolute; left: 90px; top: 380px; width: 900px; height: 900px; opacity: 0; }
-    #st2-kb { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 260px; line-height: 1; color: #fff;
-      -webkit-text-stroke: 14px #d93a2b; paint-order: stroke fill; opacity: 0; }
-    #st2-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    #st2-lap { position: absolute; left: 110px; top: 500px; width: 860px; height: 600px; overflow: visible; }
+    .st2-fold { position: absolute; width: 170px; text-align: center; color: #0a0f3c; font-weight: 800; font-size: 22px; letter-spacing: 0.04em; }
+    .st2-fold svg { width: 112px; height: 92px; display: block; margin: 0 auto 6px; overflow: visible; }
+    #st2-nob { position: absolute; left: 290px; top: 1160px; width: 500px; height: 96px; border-radius: 48px; color: #fff; text-align: center; font-weight: 800; font-size: 40px;
+      line-height: 96px; letter-spacing: 0.06em; background: linear-gradient(180deg, #ef5442, #c92a1c); box-shadow: 0 18px 36px rgba(217, 58, 43, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
+    #st2-glow { position: absolute; left: -60px; top: 230px; width: 1200px; height: 1200px; border-radius: 50%; opacity: 0;
+      background: radial-gradient(circle, rgba(255, 214, 120, 0.95) 0%, rgba(255, 140, 40, 0.75) 28%, rgba(217, 58, 43, 0.35) 52%, rgba(217, 58, 43, 0) 70%); }
+    #st2-boom { position: absolute; left: 90px; top: 380px; width: 900px; height: 900px; opacity: 0; overflow: visible; }
+    #st2-kb { position: absolute; left: 0; top: 740px; width: 1080px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 270px; line-height: 1; color: #fff;
+      -webkit-text-stroke: 16px #0a0f3c; paint-order: stroke fill; opacity: 0; text-shadow: 0 20px 40px rgba(10, 15, 60, 0.35); }
+    #st2-flash { position: absolute; inset: 0; background: #ffe2a8; opacity: 0; }
   </style>
   <div id="root" data-composition-id="st2" data-width="1080" data-height="1920">
     <div id="st2-all" class="clip" data-start="0" data-duration="18.6" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-occlusion>
-      <div id="st2-bg"><div id="st2-lines"></div></div>
-      <div id="st2-k" class="kick">MAYBE IT&rsquo;S&hellip;</div>
-      <div id="st2-ta" class="ttl">THE ONE PERSON</div>
-      <div id="st2-ta2" class="ttl bad">EVERYTHING STOPS</div>
-      <div id="st2-tb" class="ttl">THE ONE PHONE</div>
-      <div id="st2-tb2" class="ttl bad">CUSTOMERS GONE</div>
-      <div id="st2-tc" class="ttl">THE ONE LAPTOP</div>
+      <div class="gbg">
+        <div class="bl" id="st2-b1" style="left:-260px;top:-200px;width:980px;height:980px;background:radial-gradient(circle,rgba(46,69,115,0.30),rgba(46,69,115,0) 68%)"></div>
+        <div class="bl" id="st2-b2" style="left:520px;top:1050px;width:900px;height:900px;background:radial-gradient(circle,rgba(199,116,23,0.26),rgba(199,116,23,0) 68%)"></div>
+        <div class="bl" id="st2-b3" style="left:600px;top:200px;width:600px;height:600px;background:radial-gradient(circle,rgba(72,140,255,0.16),rgba(72,140,255,0) 68%)"></div>
+        <div class="glass"></div><div class="sheen"></div>
+      </div>
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <linearGradient id="st2-gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a67a3" /><stop offset="1" stop-color="#22355e" /></linearGradient>
+          <linearGradient id="st2-gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a24a" /><stop offset="1" stop-color="#b0600f" /></linearGradient>
+          <linearGradient id="st2-gsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45" /><stop offset="0.5" stop-color="#fff" stop-opacity="0" /></linearGradient>
+          <linearGradient id="st2-gpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="0.55" stop-color="#e2e7f0" /><stop offset="1" stop-color="#b9c2d3" /></linearGradient>
+        </defs>
+      </svg>
+      <div id="st2-k" class="st2-kick">MAYBE IT&rsquo;S&hellip;</div>
+      <div id="st2-ta" class="st2-ttl">THE ONE <em>PERSON</em></div>
+      <div id="st2-ta2" class="st2-ttl st2-bad">EVERYTHING <em>STOPS</em></div>
+      <div id="st2-tb" class="st2-ttl">THE ONE <em>PHONE</em></div>
+      <div id="st2-tb2" class="st2-ttl st2-bad">CUSTOMERS <em>GONE</em></div>
+      <div id="st2-tc" class="st2-ttl">THE ONE <em>LAPTOP</em></div>
       <!-- A -->
       <div id="st2-a">
-        <svg id="st2-person" viewBox="0 0 340 460"><circle cx="170" cy="110" r="90" fill="#ffd9b0" /><path d="M86 90 C90 20 250 20 254 90 C230 60 110 60 86 90 Z" fill="#1b1b22" />
-          <path d="M20 460 C30 270 310 270 320 460 Z" fill="#c77417" /><circle cx="135" cy="110" r="9" fill="#0a0f3c" /><circle cx="205" cy="110" r="9" fill="#0a0f3c" />
-          <path d="M140 150 C160 166 180 166 200 150" stroke="#0a0f3c" stroke-width="7" fill="none" /></svg>
-        <div id="st2-p1" class="pw" style="left:70px;top:500px">&bull;&bull;&bull;&bull;&bull;&bull;</div>
-        <div id="st2-p2" class="pw" style="left:740px;top:540px">&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
-        <div id="st2-p3" class="pw" style="left:90px;top:760px">&bull;&bull;&bull;&bull;&bull;</div>
-        <div id="st2-p4" class="pw" style="left:760px;top:790px">&bull;&bull;&bull;&bull;&bull;&bull;</div>
-        <svg id="st2-plane" viewBox="0 0 260 140"><path d="M10 80 L230 60 C255 58 255 80 230 82 L10 96 Z" fill="#fff" /><path d="M120 70 L70 10 L95 8 L170 66 Z M120 90 L70 135 L95 136 L170 86 Z" fill="#b9c6e6" />
-          <path d="M20 82 L0 50 L18 50 L40 80 Z" fill="#b9c6e6" /></svg>
+        <div id="st2-person">
+          <div id="st2-av"><svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="82" r="40" fill="#fff" opacity="0.95" /><path d="M28 210 C34 140 166 140 172 210 Z" fill="#fff" opacity="0.95" /></svg></div>
+          <div id="st2-nm">The office manager</div>
+          <div id="st2-rl">knows every password</div>
+          <div id="st2-key">ALL ACCESS</div>
+        </div>
+        <div id="st2-p1" class="st2-pw" style="left:70px;top:500px"><svg viewBox="0 0 44 44"><rect x="8" y="19" width="28" height="21" rx="5" fill="url(#st2-gg)" /><path d="M14 19 V14 C14 5 30 5 30 14 V19" stroke="#b0600f" stroke-width="4.5" fill="none" /></svg>&bull;&bull;&bull;&bull;&bull;&bull;</div>
+        <div id="st2-p2" class="st2-pw" style="left:720px;top:540px"><svg viewBox="0 0 44 44"><rect x="8" y="19" width="28" height="21" rx="5" fill="url(#st2-gn)" /><path d="M14 19 V14 C14 5 30 5 30 14 V19" stroke="#22355e" stroke-width="4.5" fill="none" /></svg>&bull;&bull;&bull;&bull;&bull;</div>
+        <div id="st2-p3" class="st2-pw" style="left:70px;top:770px"><svg viewBox="0 0 44 44"><rect x="8" y="19" width="28" height="21" rx="5" fill="url(#st2-gn)" /><path d="M14 19 V14 C14 5 30 5 30 14 V19" stroke="#22355e" stroke-width="4.5" fill="none" /></svg>&bull;&bull;&bull;&bull;&bull;</div>
+        <div id="st2-p4" class="st2-pw" style="left:730px;top:800px"><svg viewBox="0 0 44 44"><rect x="8" y="19" width="28" height="21" rx="5" fill="url(#st2-gg)" /><path d="M14 19 V14 C14 5 30 5 30 14 V19" stroke="#b0600f" stroke-width="4.5" fill="none" /></svg>&bull;&bull;&bull;&bull;</div>
+        <svg id="st2-plane" viewBox="0 0 330 150">
+          <path d="M-260 92 H40" stroke="#c9d3e6" stroke-width="10" stroke-linecap="round" opacity="0.7" />
+          <path d="M150 74 L96 14 C92 8 98 4 104 6 L122 10 L204 72 Z" fill="#2e4573" />
+          <path d="M28 82 C28 66 44 60 64 60 L272 58 C300 58 322 66 324 76 C322 88 300 96 272 96 L64 98 C44 98 28 94 28 82 Z" fill="url(#st2-gpl)" stroke="#9aa6bd" stroke-width="2" />
+          <path d="M40 66 L18 22 C16 16 20 14 26 14 L40 14 L82 62 Z" fill="#c77417" />
+          <path d="M300 64 C312 66 320 70 322 76 L296 76 Z" fill="#22355e" />
+          <g fill="#2e4573" opacity="0.75"><circle cx="110" cy="72" r="4" /><circle cx="128" cy="72" r="4" /><circle cx="146" cy="72" r="4" /><circle cx="164" cy="72" r="4" /><circle cx="182" cy="72" r="4" /><circle cx="200" cy="72" r="4" /><circle cx="218" cy="72" r="4" /><circle cx="236" cy="72" r="4" /></g>
+          <path d="M150 90 L104 142 C100 148 106 150 112 148 L132 144 L210 92 Z" fill="#22355e" />
+          <rect x="70" y="84" width="200" height="4" rx="2" fill="#c77417" />
+        </svg>
         <div id="st2-biz">
-          <div class="biz" id="st2-z1"><svg viewBox="0 0 200 200"><path d="M30 80 L50 40 H150 L170 80 Z" fill="#2e4573" /><rect x="40" y="80" width="120" height="80" fill="#b9c6e6" /><rect x="85" y="110" width="30" height="50" fill="#2e4573" /></svg><span>SHOP</span><div class="stop">STOPPED</div></div>
-          <div class="biz" id="st2-z2"><svg viewBox="0 0 200 200"><rect x="55" y="30" width="90" height="140" rx="14" fill="#2e4573" /><rect x="70" y="50" width="60" height="40" rx="6" fill="#b9c6e6" /><g fill="#b9c6e6"><circle cx="80" cy="115" r="8" /><circle cx="100" cy="115" r="8" /><circle cx="120" cy="115" r="8" /><circle cx="80" cy="140" r="8" /><circle cx="100" cy="140" r="8" /><circle cx="120" cy="140" r="8" /></g></svg><span>PAYMENTS</span><div class="stop">STOPPED</div></div>
-          <div class="biz" id="st2-z3"><svg viewBox="0 0 200 200"><rect x="40" y="50" width="120" height="80" rx="8" fill="#2e4573" /><rect x="52" y="62" width="96" height="56" fill="#b9c6e6" /><rect x="25" y="136" width="150" height="16" rx="6" fill="#2e4573" /></svg><span>ACCOUNTS</span><div class="stop">STOPPED</div></div>
-          <div class="biz" id="st2-z4"><svg viewBox="0 0 200 200"><rect x="40" y="60" width="120" height="90" rx="10" fill="#c77417" /><path d="M75 60 V45 C75 35 125 35 125 45 V60" stroke="#c77417" stroke-width="12" fill="none" /><rect x="40" y="95" width="120" height="10" fill="#8a4206" /></svg><span>ORDERS</span><div class="stop">STOPPED</div></div>
+          <div class="st2-tile" id="st2-z1"><svg viewBox="0 0 120 120"><path d="M14 44 L24 16 H96 L106 44 Z" fill="url(#st2-gg)" /><path d="M14 44 H106 V50 C106 58 96 62 90 56 C84 62 72 62 66 56 C60 62 48 62 42 56 C36 62 24 62 18 56 C14 54 14 50 14 44 Z" fill="#c77417" />
+            <rect x="22" y="60" width="76" height="50" rx="4" fill="url(#st2-gn)" /><rect x="50" y="76" width="22" height="34" rx="3" fill="#dfe8f7" /><rect x="22" y="60" width="76" height="50" rx="4" fill="url(#st2-gsh)" /></svg><span>SHOP</span><div class="st2-stop">STOPPED</div></div>
+          <div class="st2-tile" id="st2-z2"><svg viewBox="0 0 120 120"><rect x="30" y="8" width="60" height="104" rx="12" fill="url(#st2-gn)" /><rect x="38" y="18" width="44" height="30" rx="4" fill="#dfe8f7" /><path d="M44 38 L56 28 L64 34 L76 24" stroke="#22a55a" stroke-width="4" fill="none" stroke-linecap="round" />
+            <g fill="#dfe8f7"><rect x="38" y="58" width="12" height="10" rx="3" /><rect x="54" y="58" width="12" height="10" rx="3" /><rect x="70" y="58" width="12" height="10" rx="3" /><rect x="38" y="74" width="12" height="10" rx="3" /><rect x="54" y="74" width="12" height="10" rx="3" /><rect x="70" y="74" width="12" height="10" rx="3" /></g>
+            <rect x="38" y="90" width="44" height="12" rx="4" fill="#22a55a" /><rect x="30" y="8" width="60" height="104" rx="12" fill="url(#st2-gsh)" /></svg><span>PAYMENTS</span><div class="st2-stop">STOPPED</div></div>
+          <div class="st2-tile" id="st2-z3"><svg viewBox="0 0 120 120"><rect x="18" y="12" width="84" height="98" rx="10" fill="url(#st2-gn)" /><rect x="28" y="24" width="64" height="74" rx="4" fill="#fff" />
+            <g fill="#b9c6e6"><rect x="34" y="32" width="36" height="6" rx="3" /><rect x="34" y="46" width="52" height="5" rx="2.5" /><rect x="34" y="58" width="52" height="5" rx="2.5" /><rect x="34" y="70" width="40" height="5" rx="2.5" /></g><rect x="60" y="82" width="26" height="8" rx="4" fill="#c77417" /></svg><span>ACCOUNTS</span><div class="st2-stop">STOPPED</div></div>
+          <div class="st2-tile" id="st2-z4"><svg viewBox="0 0 120 120"><path d="M60 10 L104 32 V86 L60 110 L16 86 V32 Z" fill="url(#st2-gg)" /><path d="M60 10 L104 32 L60 54 L16 32 Z" fill="#f2bb6c" /><path d="M60 54 V110 L104 86 V32 Z" fill="#9b520b" opacity="0.6" />
+            <path d="M38 21 L82 43 V58" stroke="#fff" stroke-width="7" fill="none" opacity="0.6" /></svg><span>ORDERS</span><div class="st2-stop">STOPPED</div></div>
         </div>
       </div>
       <!-- B -->
       <div id="st2-b">
-        <div id="st2-phone"><div id="st2-scr">
+        <div id="st2-phone"><div id="st2-bez"></div><div id="st2-scr">
+          <div id="st2-isl"></div>
+          <div id="st2-sb"><b>9:41</b><i></i></div>
           <div id="st2-bar">Business contacts</div>
-          <div class="ct" style="top:150px"><i></i><b>Ama (customer)</b><em>Order for Friday?</em></div>
-          <div class="ct" style="top:280px"><i style="background:#ffcc80"></i><b>Kofi (supplier)</b><em>Goods arrive Monday</em></div>
-          <div class="ct" style="top:410px"><i style="background:#a5e0b8"></i><b>Mrs Mensah</b><em>Sent the payment</em></div>
-          <div class="ct" style="top:540px"><i style="background:#f4b4ab"></i><b>Customers group</b><em>New stock today!</em></div>
-          <div class="ct" style="top:670px"><i></i><b>Yaw (delivery)</b><em>On my way</em></div>
+          <div class="st2-ct" style="top:168px"><i style="background:linear-gradient(160deg,#4a67a3,#22355e)">A</i><b>Ama (customer)</b><em>Order for Friday?</em></div>
+          <div class="st2-ct" style="top:300px"><i style="background:linear-gradient(160deg,#e9a24a,#b0600f)">K</i><b>Kofi (supplier)</b><em>Goods on Monday</em></div>
+          <div class="st2-ct" style="top:432px"><i style="background:linear-gradient(160deg,#3cc27a,#1b7d45)">M</i><b>Mrs Mensah</b><em>Sent the payment</em></div>
+          <div class="st2-ct" style="top:564px"><i style="background:linear-gradient(160deg,#ef6a5a,#b8231a)">C</i><b>Customers group</b><em>New stock today!</em></div>
+          <div class="st2-ct" style="top:696px"><i style="background:linear-gradient(160deg,#6b84bd,#2e4573)">Y</i><b>Yaw (delivery)</b><em>On my way</em></div>
         </div></div>
-        <svg id="st2-water" viewBox="0 0 1160 600"><path d="M0 60 Q 72 0 145 60 T 290 60 T 435 60 T 580 60 T 725 60 T 870 60 T 1015 60 T 1160 60 V600 H0 Z" fill="#1f6fd1" opacity="0.92" />
-          <path d="M0 110 Q 72 60 145 110 T 290 110 T 435 110 T 580 110 T 725 110 T 870 110 T 1015 110 T 1160 110 V600 H0 Z" fill="#164fa0" /></svg>
-        <div class="drop" id="st2-d1" style="left:420px;top:1340px"></div><div class="drop" id="st2-d2" style="left:520px;top:1340px"></div><div class="drop" id="st2-d3" style="left:620px;top:1340px"></div>
-        <svg class="gone" id="st2-g1" style="left:150px" viewBox="0 0 110 110"><circle cx="55" cy="38" r="24" fill="#fff" /><path d="M10 110 C14 70 96 70 100 110 Z" fill="#fff" /></svg>
-        <svg class="gone" id="st2-g2" style="left:820px" viewBox="0 0 110 110"><circle cx="55" cy="38" r="24" fill="#fff" /><path d="M10 110 C14 70 96 70 100 110 Z" fill="#fff" /></svg>
-        <svg class="gone" id="st2-g3" style="left:80px;top:1000px" viewBox="0 0 110 110"><circle cx="55" cy="38" r="24" fill="#fff" /><path d="M10 110 C14 70 96 70 100 110 Z" fill="#fff" /></svg>
-        <svg class="gone" id="st2-g4" style="left:890px;top:1000px" viewBox="0 0 110 110"><circle cx="55" cy="38" r="24" fill="#fff" /><path d="M10 110 C14 70 96 70 100 110 Z" fill="#fff" /></svg>
+        <svg id="st2-water" viewBox="0 0 1160 660">
+          <defs>
+            <linearGradient id="st2-gw1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb6ff" stop-opacity="0.85" /><stop offset="1" stop-color="#1d5fc4" stop-opacity="0.95" /></linearGradient>
+            <linearGradient id="st2-gw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fea" /><stop offset="1" stop-color="#123f8f" /></linearGradient>
+          </defs>
+          <path d="M0 60 Q 72 0 145 60 T 290 60 T 435 60 T 580 60 T 725 60 T 870 60 T 1015 60 T 1160 60 V660 H0 Z" fill="url(#st2-gw1)" />
+          <path d="M0 60 Q 72 0 145 60 T 290 60 T 435 60 T 580 60 T 725 60 T 870 60 T 1015 60 T 1160 60" stroke="#fff" stroke-opacity="0.85" stroke-width="6" fill="none" />
+          <path d="M0 120 Q 72 70 145 120 T 290 120 T 435 120 T 580 120 T 725 120 T 870 120 T 1015 120 T 1160 120 V660 H0 Z" fill="url(#st2-gw2)" />
+          <path d="M0 120 Q 72 70 145 120 T 290 120 T 435 120 T 580 120 T 725 120 T 870 120 T 1015 120 T 1160 120" stroke="#9fd0ff" stroke-opacity="0.6" stroke-width="4" fill="none" />
+          <g fill="#fff" opacity="0.5"><circle cx="300" cy="230" r="10" /><circle cx="330" cy="190" r="6" /><circle cx="820" cy="250" r="12" /><circle cx="790" cy="205" r="7" /><circle cx="560" cy="300" r="8" /></g>
+        </svg>
+        <div class="st2-drop" id="st2-d1" style="left:420px;top:1290px"></div><div class="st2-drop" id="st2-d2" style="left:520px;top:1290px"></div><div class="st2-drop" id="st2-d3" style="left:620px;top:1290px"></div>
+        <svg class="st2-gone" id="st2-g1" style="left:150px" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="url(#st2-gn)" /><circle cx="60" cy="48" r="18" fill="#fff" /><path d="M28 98 C32 72 88 72 92 98 Z" fill="#fff" /></svg>
+        <svg class="st2-gone" id="st2-g2" style="left:810px" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="url(#st2-gg)" /><circle cx="60" cy="48" r="18" fill="#fff" /><path d="M28 98 C32 72 88 72 92 98 Z" fill="#fff" /></svg>
+        <svg class="st2-gone" id="st2-g3" style="left:80px;top:1000px" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="url(#st2-gg)" /><circle cx="60" cy="48" r="18" fill="#fff" /><path d="M28 98 C32 72 88 72 92 98 Z" fill="#fff" /></svg>
+        <svg class="st2-gone" id="st2-g4" style="left:880px;top:1000px" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="url(#st2-gn)" /><circle cx="60" cy="48" r="18" fill="#fff" /><path d="M28 98 C32 72 88 72 92 98 Z" fill="#fff" /></svg>
       </div>
       <!-- C -->
       <div id="st2-c">
-        <svg id="st2-lap" viewBox="0 0 800 560"><rect x="80" y="0" width="640" height="440" rx="26" fill="#05081f" /><rect x="104" y="24" width="592" height="392" rx="10" fill="#eef3fb" />
-          <path d="M0 470 H800 L760 540 C755 552 745 560 730 560 H70 C55 560 45 552 40 540 Z" fill="#3a4a78" /></svg>
-        <div class="fold" id="st2-f1" style="left:270px;top:575px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#c77417" /></svg>ACCOUNTS</div>
-        <div class="fold" id="st2-f2" style="left:450px;top:575px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#2e4573" /></svg>INVOICES</div>
-        <div class="fold" id="st2-f3" style="left:630px;top:575px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#22a55a" /></svg>CUSTOMERS</div>
-        <div class="fold" id="st2-f4" style="left:360px;top:745px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#8a4206" /></svg>PAYROLL</div>
-        <div class="fold" id="st2-f5" style="left:540px;top:745px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#3a4a78" /></svg>TAX</div>
+        <svg id="st2-lap" viewBox="0 0 860 600">
+          <defs>
+            <linearGradient id="st2-glid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7dce5" /><stop offset="1" stop-color="#a7afbd" /></linearGradient>
+            <linearGradient id="st2-gscr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3fb" /><stop offset="0.6" stop-color="#dde7f7" /><stop offset="1" stop-color="#f6e7d4" /></linearGradient>
+            <linearGradient id="st2-gbase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f7" /><stop offset="0.5" stop-color="#cfd5df" /><stop offset="1" stop-color="#9aa2b1" /></linearGradient>
+            <linearGradient id="st2-gref" x1="0" y1="0" x2="1" y2="1"><stop offset="0.3" stop-color="#fff" stop-opacity="0" /><stop offset="0.45" stop-color="#fff" stop-opacity="0.4" /><stop offset="0.6" stop-color="#fff" stop-opacity="0" /></linearGradient>
+          </defs>
+          <ellipse cx="430" cy="585" rx="400" ry="16" fill="rgba(10,15,60,0.22)" />
+          <rect x="86" y="0" width="688" height="470" rx="30" fill="url(#st2-glid)" /><rect x="94" y="8" width="672" height="454" rx="24" fill="#0b0d12" />
+          <rect x="114" y="28" width="632" height="414" rx="8" fill="url(#st2-gscr)" />
+          <rect x="114" y="28" width="632" height="34" rx="8" fill="#ffffff" opacity="0.9" /><g><circle cx="138" cy="45" r="7" fill="#ef5442" /><circle cx="160" cy="45" r="7" fill="#f2b33d" /><circle cx="182" cy="45" r="7" fill="#3cc27a" /></g>
+          <text x="430" y="52" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="17" fill="#4a5470">Business files</text>
+          <rect x="114" y="28" width="632" height="414" rx="8" fill="url(#st2-gref)" />
+          <path d="M0 486 H860 L828 562 C822 576 810 584 794 584 H66 C50 584 38 576 32 562 Z" fill="url(#st2-gbase)" />
+          <rect x="0" y="474" width="860" height="16" rx="8" fill="#e6e9ef" /><rect x="360" y="474" width="140" height="10" rx="5" fill="#b3bac7" />
+        </svg>
+        <div class="st2-fold" id="st2-f1" style="left:240px;top:598px"><svg viewBox="0 0 112 92"><path d="M0 14 C0 6 6 2 12 2 H40 L52 14 H100 C106 14 112 18 112 24 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="#8a4a0a" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="url(#st2-gg)" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V50 H0 Z" fill="url(#st2-gsh)" /></svg>ACCOUNTS</div>
+        <div class="st2-fold" id="st2-f2" style="left:455px;top:598px"><svg viewBox="0 0 112 92"><path d="M0 14 C0 6 6 2 12 2 H40 L52 14 H100 C106 14 112 18 112 24 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="#17264a" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="url(#st2-gn)" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V50 H0 Z" fill="url(#st2-gsh)" /></svg>INVOICES</div>
+        <div class="st2-fold" id="st2-f3" style="left:670px;top:598px"><svg viewBox="0 0 112 92"><path d="M0 14 C0 6 6 2 12 2 H40 L52 14 H100 C106 14 112 18 112 24 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="#14683a" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="#26b062" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V50 H0 Z" fill="url(#st2-gsh)" /></svg>CUSTOMERS</div>
+        <div class="st2-fold" id="st2-f4" style="left:345px;top:770px"><svg viewBox="0 0 112 92"><path d="M0 14 C0 6 6 2 12 2 H40 L52 14 H100 C106 14 112 18 112 24 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="#8a4a0a" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="url(#st2-gg)" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V50 H0 Z" fill="url(#st2-gsh)" /></svg>PAYROLL</div>
+        <div class="st2-fold" id="st2-f5" style="left:565px;top:770px"><svg viewBox="0 0 112 92"><path d="M0 14 C0 6 6 2 12 2 H40 L52 14 H100 C106 14 112 18 112 24 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="#17264a" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V80 C112 86 106 90 100 90 H12 C6 90 0 86 0 80 Z" fill="url(#st2-gn)" /><path d="M0 30 C0 26 4 22 10 22 H102 C108 22 112 26 112 30 V50 H0 Z" fill="url(#st2-gsh)" /></svg>TAX</div>
         <div id="st2-nob">BACKUP: NONE</div>
-        <svg id="st2-boom" viewBox="0 0 900 900"><path d="M450 20 L520 300 L760 120 L620 360 L880 420 L620 500 L780 760 L520 600 L450 880 L380 600 L120 760 L280 500 L20 420 L280 360 L140 120 L380 300 Z" fill="#ffb43c" />
-          <path d="M450 160 L500 340 L650 240 L570 400 L740 430 L570 480 L660 640 L500 540 L450 720 L400 540 L240 640 L330 480 L160 430 L330 400 L250 240 L400 340 Z" fill="#d93a2b" /></svg>
+        <div id="st2-glow"></div>
+        <svg id="st2-boom" viewBox="0 0 900 900">
+          <defs><radialGradient id="st2-gb1"><stop offset="0" stop-color="#fff3c4" /><stop offset="0.45" stop-color="#ffb43c" /><stop offset="1" stop-color="#e8651f" /></radialGradient>
+            <radialGradient id="st2-gb2"><stop offset="0" stop-color="#ff8a5a" /><stop offset="1" stop-color="#c92a1c" /></radialGradient></defs>
+          <path d="M450 20 L520 300 L760 120 L620 360 L880 420 L620 500 L780 760 L520 600 L450 880 L380 600 L120 760 L280 500 L20 420 L280 360 L140 120 L380 300 Z" fill="url(#st2-gb1)" />
+          <path d="M450 160 L500 340 L650 240 L570 400 L740 430 L570 480 L660 640 L500 540 L450 720 L400 540 L240 640 L330 480 L160 430 L330 400 L250 240 L400 340 Z" fill="url(#st2-gb2)" />
+          <g fill="#2e4573"><path d="M120 200 l40 -10 l-12 36 Z" /><path d="M760 230 l34 18 l-36 16 Z" /><path d="M170 700 l30 -30 l8 40 Z" /><path d="M730 690 l40 6 l-24 30 Z" /></g>
+        </svg>
         <div id="st2-kb">KABOOM!</div>
       </div>
-      <div class="num"><div class="dot" id="st2-n1"></div><div class="dot" id="st2-n2"></div><div class="dot" id="st2-n3"></div></div>
+      <div class="st2-num"><div class="st2-dot" id="st2-n1"></div><div class="st2-dot" id="st2-n2"></div><div class="st2-dot" id="st2-n3"></div></div>
       <div id="st2-flash"></div>
     </div>
   </div>
@@ -109,53 +200,59 @@
     const tl = gsap.timeline({ paused: true });
     const IN = (s, at) => tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, at);
     const OUT = (s, at) => tl.to(s, { opacity: 0, duration: 0.2, ease: "power2.in" }, at);
+    const ON = (s, at) => tl.to(s, { background: "#c77417", scale: 1.35, duration: 0.25, ease: "power2.out" }, at);
     tl.fromTo("#st2-all", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0);
+    tl.to("#st2-b1", { x: 120, y: 160, duration: 18.5, ease: "sine.inOut" }, 0);
+    tl.to("#st2-b2", { x: -160, y: -120, duration: 18.5, ease: "sine.inOut" }, 0);
+    tl.to("#st2-b3", { x: -120, y: 200, duration: 18.5, ease: "sine.inOut" }, 0);
     // A (43.4): the one person who knows every password
     IN("#st2-k", 0.1); IN("#st2-ta", 0.45);
-    tl.to("#st2-n1", { background: "#ffb44a", scale: 1.3, duration: 0.2 }, 0.3);
-    tl.fromTo("#st2-person", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.6);
-    ["#st2-p1", "#st2-p2", "#st2-p3", "#st2-p4"].forEach((s, i) => tl.fromTo(s, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 2.5 + i * 0.13));
+    ON("#st2-n1", 0.3);
+    tl.fromTo("#st2-person", { y: 60, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.6);
+    tl.fromTo("#st2-key", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 1.1);
+    ["#st2-p1", "#st2-p2", "#st2-p3", "#st2-p4"].forEach((s, i) => tl.fromTo(s, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 2.5 + i * 0.13));
     tl.to(["#st2-p1", "#st2-p2", "#st2-p3", "#st2-p4"], { y: -12, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut", stagger: 0.1 }, 3.1);
     // "that person travels": the plane takes them and the passwords away
-    tl.fromTo("#st2-plane", { x: -300, y: 0 }, { x: 410, y: 20, duration: 0.5, ease: "power2.out" }, 4.2);
+    tl.fromTo("#st2-plane", { x: -380, y: 0 }, { x: 380, y: 10, duration: 0.5, ease: "power2.out" }, 4.2);
     tl.to(["#st2-person", "#st2-p1", "#st2-p2", "#st2-p3", "#st2-p4"], { x: 900, y: -500, scale: 0.2, opacity: 0, duration: 0.6, ease: "power2.in" }, 4.7);
-    tl.to("#st2-plane", { x: 1300, y: -520, scale: 0.4, duration: 0.6, ease: "power2.in" }, 4.7);
+    tl.to("#st2-plane", { x: 1300, y: -520, scale: 0.5, rotation: -14, duration: 0.6, ease: "power2.in" }, 4.7);
     OUT(["#st2-k", "#st2-ta"], 4.9);
-    ["#st2-z1", "#st2-z2", "#st2-z3", "#st2-z4"].forEach((s, i) => tl.fromTo(s, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 4.6 + i * 0.08));
+    ["#st2-z1", "#st2-z2", "#st2-z3", "#st2-z4"].forEach((s, i) => tl.fromTo(s, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 4.6 + i * 0.08));
     // "everything stops"
-    tl.fromTo("#st2-ta2", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 5.25);
-    tl.to(".biz", { filter: "grayscale(1)", opacity: 0.55, duration: 0.3, stagger: 0.06 }, 5.3);
-    tl.to(".stop", { opacity: 1, duration: 0.15, stagger: 0.06 }, 5.35);
+    tl.fromTo("#st2-ta2", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 5.25);
+    tl.to(".st2-tile svg", { filter: "grayscale(1)", opacity: 0.45, duration: 0.3, stagger: 0.06 }, 5.3);
+    tl.fromTo(".st2-stop", { scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)", stagger: 0.06 }, 5.35);
     OUT(["#st2-a", "#st2-ta2"], 6.35);
     // B (49.9): the one phone with all the business contacts
-    tl.to("#st2-n2", { background: "#ffb44a", scale: 1.3, duration: 0.2 }, 6.55);
+    ON("#st2-n2", 6.55);
     tl.to("#st2-b", { opacity: 1, duration: 0.25 }, 6.55);
     IN("#st2-tb", 6.6);
-    tl.fromTo("#st2-phone", { y: 300, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "expo.out" }, 6.7);
-    tl.fromTo(".ct", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "expo.out", stagger: 0.25 }, 8.2);
+    tl.fromTo("#st2-phone", { y: 300, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "expo.out" }, 6.7);
+    tl.fromTo(".st2-ct", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "expo.out", stagger: 0.25 }, 8.2);
     // "that falls in water"
-    tl.fromTo("#st2-water", { y: 400 }, { y: 0, duration: 0.5, ease: "power2.out" }, 10.4);
+    tl.fromTo("#st2-water", { y: 760 }, { y: 0, duration: 0.5, ease: "power2.out" }, 10.4);
     tl.to("#st2-phone", { y: 1100, rotation: -24, duration: 0.6, ease: "power2.in" }, 11.0);
-    ["#st2-d1", "#st2-d2", "#st2-d3"].forEach((s, i) => tl.set(s, { opacity: 1 }, 11.5) && tl.to(s, { opacity: 0, y: -260 + i * 40, x: (i - 1) * 160, duration: 0.6, ease: "power2.out" }, 11.5));
+    ["#st2-d1", "#st2-d2", "#st2-d3"].forEach((s, i) => { tl.set(s, { opacity: 1 }, 11.5); tl.to(s, { opacity: 0, y: -260 + i * 40, x: (i - 1) * 160, duration: 0.6, ease: "power2.out" }, 11.5); });
     tl.to("#st2-water", { y: -20, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.5);
     // "and your customers go with it"
     OUT("#st2-tb", 12.1);
-    tl.fromTo("#st2-tb2", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 12.3);
-    ["#st2-g1", "#st2-g2", "#st2-g3", "#st2-g4"].forEach((s, i) => tl.set(s, { opacity: 0.9 }, 12.4 + i * 0.12) && tl.to(s, { opacity: 0, x: (i % 2 ? 200 : -200), y: -120, duration: 0.9, ease: "power1.in" }, 12.4 + i * 0.12));
+    tl.fromTo("#st2-tb2", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 12.3);
+    ["#st2-g1", "#st2-g2", "#st2-g3", "#st2-g4"].forEach((s, i) => { tl.set(s, { opacity: 1 }, 12.4 + i * 0.12); tl.to(s, { opacity: 0, x: (i % 2 ? 200 : -200), y: -120, duration: 0.9, ease: "power1.in" }, 12.4 + i * 0.12); });
     OUT(["#st2-b", "#st2-tb2"], 13.3);
     // C (56.8): the one laptop with all your accounts and no backup
-    tl.to("#st2-n3", { background: "#ffb44a", scale: 1.3, duration: 0.2 }, 13.5);
+    ON("#st2-n3", 13.5);
     tl.to("#st2-c", { opacity: 1, duration: 0.25 }, 13.5);
     IN("#st2-tc", 13.55);
-    tl.fromTo("#st2-lap", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 13.7);
-    ["#st2-f1", "#st2-f2", "#st2-f3", "#st2-f4", "#st2-f5"].forEach((s, i) => tl.fromTo(s, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 14.6 + i * 0.12));
+    tl.fromTo("#st2-lap", { y: 80, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 13.7);
+    ["#st2-f1", "#st2-f2", "#st2-f3", "#st2-f4", "#st2-f5"].forEach((s, i) => tl.fromTo(s, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 14.6 + i * 0.12));
     tl.fromTo("#st2-nob", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 16.2);
     tl.to("#st2-nob", { x: 8, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 16.5);
     // "and it just went kaboom"
-    tl.to(["#st2-lap", ".fold", "#st2-nob", "#st2-tc"], { x: (i) => (i % 2 ? 300 : -300), y: (i) => -200 + i * 60, rotation: (i) => (i % 2 ? 40 : -40), opacity: 0, duration: 0.5, ease: "power2.out" }, 17.65);
-    tl.set("#st2-flash", { opacity: 0.9 }, 17.6); tl.to("#st2-flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 17.62);
-    tl.fromTo("#st2-boom", { scale: 0.2, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 17.6);
-    tl.fromTo("#st2-kb", { scale: 0.3, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.3, ease: "back.out(2.5)" }, 17.7);
+    tl.to(["#st2-lap", ".st2-fold", "#st2-nob", "#st2-tc"], { x: (i) => (i % 2 ? 300 : -300), y: (i) => -200 + i * 60, rotation: (i) => (i % 2 ? 40 : -40), opacity: 0, duration: 0.5, ease: "power2.out" }, 17.65);
+    tl.set("#st2-flash", { opacity: 0.85 }, 17.6); tl.to("#st2-flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 17.62);
+    tl.set("#st2-glow", { opacity: 1, scale: 0.3 }, 17.6); tl.to("#st2-glow", { scale: 1, duration: 0.5, ease: "expo.out" }, 17.6);
+    tl.fromTo("#st2-boom", { scale: 0.2, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 17.6);
+    tl.fromTo("#st2-kb", { scale: 0.3, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, 17.7);
     tl.to("#st2-all", { opacity: 0, duration: 0.2, ease: "power2.in" }, 18.38);
     window.__timelines["st2"] = tl;
   </script>
