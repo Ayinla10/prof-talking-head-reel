@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    .card { position: absolute; left: 70px; top: 195px; width: 940px; height: 430px; background: #fff; border-radius: 34px; box-shadow: 0 20px 44px rgba(10, 15, 60, 0.26); overflow: hidden; }
+    #c05-k { position: absolute; left: 0; top: 34px; width: 940px; text-align: center; font-weight: 800; font-size: 32px; letter-spacing: 0.14em; color: #6b7aa0; }
+    #c05-h { position: absolute; left: 0; top: 80px; width: 940px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 104px; line-height: 1; color: #0a0f3c; white-space: nowrap; }
+    #c05-h b { font-weight: 400; color: #d93a2b; }
+    #c05-chain { position: absolute; left: 70px; top: 230px; width: 800px; height: 150px; }
+  </style>
+  <div id="root" data-composition-id="c05" data-width="1080" data-height="1920">
+    <div id="c05-card" class="card clip" data-start="0.05" data-duration="3.05">
+      <div id="c05-k">IN ENGINEERING WE CALL IT</div>
+      <div id="c05-h">A <b>SINGLE POINT</b> OF FAILURE</div>
+      <svg id="c05-chain" viewBox="0 0 800 150">
+        <g fill="none" stroke-width="22">
+          <rect class="lk" x="10" y="35" width="150" height="80" rx="40" stroke="#2e4573" />
+          <rect class="lk" x="125" y="35" width="150" height="80" rx="40" stroke="#2e4573" />
+          <rect class="lk" x="240" y="35" width="150" height="80" rx="40" stroke="#2e4573" />
+          <rect id="c05-weak" x="355" y="35" width="150" height="80" rx="40" stroke="#d93a2b" />
+          <rect class="lk" x="470" y="35" width="150" height="80" rx="40" stroke="#2e4573" />
+          <rect class="lk" x="585" y="35" width="150" height="80" rx="40" stroke="#2e4573" />
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c05-card", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.05);
+    tl.fromTo("#c05-k", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
+    tl.fromTo([".lk", "#c05-weak"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)", stagger: 0.07 }, 0.35);
+    tl.fromTo("#c05-h", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.45);
+    tl.to("#c05-weak", { scale: 1.12, transformOrigin: "50% 50%", duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.9);
+    tl.to("#c05-card", { y: -80, opacity: 0, duration: 0.2, ease: "power3.in" }, 2.9);
+    window.__timelines["c05"] = tl;
+  </script>
+</template>

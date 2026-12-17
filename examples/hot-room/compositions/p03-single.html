@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    .sheet { position: absolute; left: 60px; top: 160px; width: 960px; height: 640px; background: #fff; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 20px 44px rgba(10, 15, 60, 0.28); }
+    .sheet-in { position: absolute; left: 0; top: 0; width: 1700px; transform-origin: 0 0; }
+    .sheet-in img { display: block; width: 1700px; }
+    .hl { position: absolute; background: #ffb43c; mix-blend-mode: multiply; opacity: 0.6; border-radius: 6px; transform-origin: 0 50%; }
+    .src { position: absolute; left: 60px; top: 814px; height: 54px; padding: 0 24px; border-radius: 14px; background: #2e4573; color: #fff;
+      font-weight: 700; font-size: 28px; line-height: 54px; white-space: nowrap; }
+    .src b { color: #ffc46b; font-weight: 800; }
+    .tag { position: absolute; padding: 12px 24px; border-radius: 16px; color: #fff; font-family: "League Gothic", sans-serif; font-size: 62px; line-height: 1;
+      box-shadow: 0 14px 28px rgba(10, 15, 60, 0.3); white-space: nowrap; }
+    .red { background: #d93a2b; }
+    .navy { background: #0a0f3c; }
+  </style>
+  <div id="root" data-composition-id="p03" data-width="1080" data-height="1920">
+    <div id="p03-sheet" class="sheet clip" data-start="0" data-duration="4.25">
+      <div class="sheet-in" id="p03-in">
+        <img src="assets/proof/graphic.jpg" alt="Graphic Online, 11 December 2026: MTN directed to compensate 2.8 million customers over network outage" />
+        <div class="hl" id="p03-h-head" style="left:26px;top:392px;width:1370px;height:142px"></div>
+        <div class="hl" id="p03-h-back" style="left:570px;top:3505px;width:810px;height:45px"></div>
+        <div class="hl" id="p03-h-single" style="left:257px;top:3553px;width:499px;height:45px"></div>
+      </div>
+    </div>
+    <div id="p03-src" class="src clip" data-start="0.2" data-duration="4.05">SOURCE &middot; <b>Graphic Online</b> &middot; 11 Dec 2026</div>
+    <div id="p03-t1" class="tag red clip" data-start="1.95" data-duration="2.05" style="left:130px;top:640px">ONE SWITCH</div>
+    <div id="p03-t2" class="tag navy clip" data-start="2.45" data-duration="1.55" style="left:470px;top:640px">2.8 MILLION CUT OFF</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const Z = (cx, cy, s) => ({ scale: s, x: Math.min(0, Math.max(960 - 1700 * s, 480 - cx * s)), y: Math.min(0, 320 - cy * s) });
+    const HL = (s, at, d = 0.35) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power2.inOut" }, at);
+    const TAG = (s, at, r = -3) => tl.fromTo(s, { scale: 0.4, opacity: 0, rotation: r * 3 }, { scale: 1, opacity: 1, rotation: r, duration: 0.35, ease: "back.out(2)" }, at);
+    tl.fromTo("#p03-sheet", { y: 120, opacity: 0, rotation: -2 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo("#p03-src", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.2);
+    tl.set("#p03-in", Z(850, 300, 0.5647), 0);
+    HL("#p03-h-head", 0.3, 0.4);
+    tl.to("#p03-in", { ...Z(800, 3530, 0.78), duration: 0.7, ease: "power3.inOut" }, 0.75);
+    HL("#p03-h-back", 1.45, 0.4);
+    // "one thing breaks": zoom right in on the single switching facility
+    tl.to("#p03-in", { ...Z(520, 3570, 1.15), duration: 0.6, ease: "power3.inOut" }, 1.75);
+    HL("#p03-h-single", 2.0, 0.45); TAG("#p03-t1", 1.95, -3); TAG("#p03-t2", 2.45, 2);
+    tl.to(["#p03-sheet", "#p03-src", "#p03-t1", "#p03-t2"], { y: -80, opacity: 0, duration: 0.25, ease: "power3.in" }, 4.0);
+    window.__timelines["p03"] = tl;
+  </script>
+</template>

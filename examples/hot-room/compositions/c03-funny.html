@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    .card { position: absolute; left: 70px; top: 195px; width: 940px; height: 430px; background: #fff; border-radius: 34px; box-shadow: 0 20px 44px rgba(10, 15, 60, 0.26); overflow: hidden; }
+    #c03-tower { position: absolute; left: 60px; top: 50px; width: 260px; height: 360px; transform-origin: 50% 100%; }
+    #c03-sun { position: absolute; left: 230px; top: 20px; width: 170px; height: 170px; }
+    .h { position: absolute; left: 400px; top: 70px; width: 520px; font-family: "League Gothic", sans-serif; font-size: 110px; line-height: 0.95; color: #0a0f3c; }
+    .h b { font-weight: 400; color: #d93a2b; }
+    #c03-h2 b { color: #c77417; }
+    #c03-face { position: absolute; left: 740px; top: 270px; width: 140px; height: 140px; }
+    #c03-lol { position: absolute; left: 404px; top: 320px; font-weight: 800; font-size: 34px; color: #2e4573; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="c03" data-width="1080" data-height="1920">
+    <div id="c03-card" class="card clip" data-start="0.05" data-duration="4.6" data-layout-allow-overlap>
+      <svg id="c03-tower" viewBox="0 0 260 360"><path d="M130 20 L200 340 H60 Z" fill="none" stroke="#2e4573" stroke-width="14" stroke-linejoin="round" />
+        <path d="M100 160 H160 M85 240 H175 M112 100 H148" stroke="#2e4573" stroke-width="10" />
+        <circle cx="130" cy="20" r="16" fill="#c77417" /><path d="M80 40 C100 10 160 10 180 40 M60 10 C95 -25 165 -25 200 10" stroke="#c77417" stroke-width="8" fill="none" />
+        <rect x="70" y="300" width="120" height="44" rx="10" fill="#ffcc00" /><text x="130" y="333" text-anchor="middle" font-family="League Gothic" font-size="38" fill="#0a0f3c">#1</text></svg>
+      <svg id="c03-sun" viewBox="0 0 170 170"><g stroke="#ff8a1f" stroke-width="12"><path d="M85 0 V26 M85 144 V170 M0 85 H26 M144 85 H170 M25 25 L43 43 M127 127 L145 145 M25 145 L43 127 M127 43 L145 25" /></g>
+        <circle cx="85" cy="85" r="44" fill="#ffb43c" /></svg>
+      <div id="c03-h1" class="h">BIGGEST <b>NETWORK</b></div>
+      <div id="c03-h2" class="h">BEATEN BY <b>HEAT</b></div>
+      <div id="c03-lol">A little bit funny&hellip;</div>
+      <svg id="c03-face" viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" fill="#ffcc00" /><circle cx="48" cy="58" r="8" fill="#0a0f3c" /><circle cx="92" cy="58" r="8" fill="#0a0f3c" />
+        <path d="M38 82 C50 112 90 112 102 82 Z" fill="#0a0f3c" /><path d="M112 22 C120 36 124 44 116 50 C108 52 104 44 112 22 Z" fill="#4aa8ff" /></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c03-card", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.05);
+    tl.fromTo("#c03-tower", { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.2);
+    tl.fromTo("#c03-h1", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 0.3);
+    // "beaten by heat": the sun slams in, the tower wilts
+    tl.fromTo("#c03-sun", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 1.8);
+    tl.to("#c03-sun", { rotation: 45, duration: 2.2, ease: "none" }, 2.2);
+    tl.to("#c03-tower", { rotation: -14, scaleY: 0.86, duration: 0.5, ease: "power2.out" }, 2.0);
+    tl.to("#c03-h1", { opacity: 0, x: -30, duration: 0.2, ease: "power2.in" }, 1.85);
+    tl.fromTo("#c03-h2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 2.0);
+    // "a little bit funny"
+    tl.fromTo("#c03-lol", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 3.0);
+    tl.fromTo("#c03-face", { scale: 0, rotation: 30 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2.4)" }, 3.2);
+    tl.to("#c03-card", { y: -80, opacity: 0, duration: 0.2, ease: "power3.in" }, 4.45);
+    window.__timelines["c03"] = tl;
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    .sheet { position: absolute; left: 60px; top: 160px; width: 960px; height: 640px; background: #fff; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 20px 44px rgba(10, 15, 60, 0.28); }
+    .sheet-in { position: absolute; left: 0; top: 0; width: 1700px; transform-origin: 0 0; }
+    .sheet-in img { display: block; width: 1700px; }
+    .hl { position: absolute; background: #ffb43c; mix-blend-mode: multiply; opacity: 0.6; border-radius: 6px; transform-origin: 0 50%; }
+    .src { position: absolute; left: 60px; top: 814px; height: 54px; padding: 0 24px; border-radius: 14px; background: #2e4573; color: #fff;
+      font-weight: 700; font-size: 28px; line-height: 54px; white-space: nowrap; }
+    .src b { color: #ffc46b; font-weight: 800; }
+    .tag { position: absolute; padding: 12px 24px; border-radius: 16px; color: #fff; font-family: "League Gothic", sans-serif; font-size: 62px; line-height: 1;
+      box-shadow: 0 14px 28px rgba(10, 15, 60, 0.3); white-space: nowrap; }
+    .red { background: #d93a2b; }
+    .navy { background: #0a0f3c; }
+  </style>
+  <div id="root" data-composition-id="p02" data-width="1080" data-height="1920">
+    <div id="p02-sheet" class="sheet clip" data-start="0" data-duration="5.45">
+      <div class="sheet-in" id="p02-in">
+        <img src="assets/proof/citi.jpg" alt="Citi Newsroom: the NCA has directed MTN Ghana to compensate more than 2.8 million customers" />
+        <div class="hl" id="p02-h-mil" style="left:166px;top:1824px;width:291px;height:40px"></div>
+        <div class="hl" id="p02-h-nca" style="left:166px;top:1775px;width:631px;height:40px"></div>
+        <div class="hl" id="p02-h-comp" style="left:797px;top:1775px;width:696px;height:40px"></div>
+      </div>
+    </div>
+    <div id="p02-src" class="src clip" data-start="0.2" data-duration="5.25">SOURCE &middot; <b>Citi Newsroom</b> &middot; 11 Dec 2026</div>
+    <div id="p02-t1" class="tag red clip" data-start="1.45" data-duration="1.5" style="left:560px;top:640px">2.8 MILLION</div>
+    <div id="p02-t2" class="tag navy clip" data-start="3.15" data-duration="2.05" style="left:110px;top:640px">THE REGULATOR</div>
+    <div id="p02-t3" class="tag red clip" data-start="4.45" data-duration="0.75" style="left:600px;top:640px">COMPENSATE</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const Z = (cx, cy, s) => ({ scale: s, x: Math.min(0, Math.max(960 - 1700 * s, 480 - cx * s)), y: Math.min(0, 320 - cy * s) });
+    const HL = (s, at, d = 0.35) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power2.inOut" }, at);
+    const TAG = (s, at, r = -3) => tl.fromTo(s, { scale: 0.4, opacity: 0, rotation: r * 3 }, { scale: 1, opacity: 1, rotation: r, duration: 0.35, ease: "back.out(2)" }, at);
+    tl.fromTo("#p02-sheet", { y: 120, opacity: 0, rotation: -2 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo("#p02-src", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.2);
+    tl.set("#p02-in", Z(830, 1820, 0.72), 0);
+    tl.to("#p02-in", { ...Z(560, 1830, 1.0), duration: 0.7, ease: "power3.inOut" }, 0.5);
+    HL("#p02-h-mil", 1.35, 0.35); TAG("#p02-t1", 1.45, 3);
+    tl.to("#p02-t1", { opacity: 0, scale: 0.8, duration: 0.2, ease: "power2.in" }, 2.95);
+    // "the NCA has since told MTN to compensate them"
+    tl.to("#p02-in", { ...Z(830, 1800, 0.7), duration: 0.7, ease: "power3.inOut" }, 2.4);
+    HL("#p02-h-nca", 3.1, 0.4); TAG("#p02-t2", 3.15, -3);
+    HL("#p02-h-comp", 4.35, 0.45); TAG("#p02-t3", 4.45, 3);
+    tl.to(["#p02-sheet", "#p02-src", "#p02-t2", "#p02-t3"], { y: -80, opacity: 0, duration: 0.25, ease: "power3.in" }, 5.2);
+    window.__timelines["p02"] = tl;
+  </script>
+</template>

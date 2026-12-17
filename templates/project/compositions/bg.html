@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f7f9fd; }
+    /* daylight office: soft window light and a blurred city, like the brand poster */
+    #bg-day { position: absolute; inset: 0; }
+    #bg-wash { position: absolute; inset: 0; background: linear-gradient(180deg, #ffffff 0%, #eef3fb 55%, #e3eaf6 100%); }
+    .bg-tower { position: absolute; bottom: -40px; background: #9fb2d3; filter: blur(26px); opacity: 0.55; border-radius: 6px; }
+    #bg-circle-a { position: absolute; left: -260px; top: -260px; width: 620px; height: 620px; border-radius: 50%; background: #dbe5f6; }
+    #bg-circle-b { position: absolute; right: -330px; top: 760px; width: 560px; height: 560px; border-radius: 50%; background: #e7eefa; }
+    #bg-window { position: absolute; right: 120px; top: 0; width: 46px; height: 1920px; background: #d6deec; filter: blur(14px); opacity: 0.6; }
+    #bg-grain { position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: multiply;
+      background-image: radial-gradient(#0a0f3c 0.6px, transparent 0.7px); background-size: 4px 4px; }
+    /* suit-blue flood (chapter turns) */
+    #bg-flood { position: absolute; inset: 0; background: linear-gradient(180deg, #2e4573 0%, #1d2f57 100%); opacity: 0; }
+    #bg-flood-lines { position: absolute; inset: 0; opacity: 0.08;
+      background-image: repeating-linear-gradient(115deg, #ffffff 0 2px, transparent 2px 46px); }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <div id="bg-day">
+      <div id="bg-wash"></div>
+      <div id="bg-circle-a"></div>
+      <div id="bg-circle-b"></div>
+      <div id="bg-city">
+        <div class="bg-tower" style="left:40px;width:120px;height:620px"></div>
+        <div class="bg-tower" style="left:190px;width:90px;height:860px"></div>
+        <div class="bg-tower" style="left:320px;width:150px;height:540px"></div>
+        <div class="bg-tower" style="left:520px;width:80px;height:980px"></div>
+        <div class="bg-tower" style="left:640px;width:140px;height:700px"></div>
+        <div class="bg-tower" style="left:830px;width:110px;height:900px"></div>
+        <div class="bg-tower" style="left:960px;width:150px;height:600px"></div>
+      </div>
+      <div id="bg-window"></div>
+      <div id="bg-grain"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the city drifts slowly the whole film (camera breathing past a window)
+    tl.fromTo("#bg-city", { x: -30 }, { x: 30, duration: 100, ease: "none" }, 0);
+    tl.fromTo("#bg-circle-a", { x: 0, y: 0 }, { x: 40, y: 30, duration: 100, ease: "none" }, 0);
+    window.__timelines["bg"] = tl;
+  </script>
+</template>

@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    .card { position: absolute; left: 70px; top: 195px; width: 940px; height: 430px; background: #fff; border-radius: 34px; box-shadow: 0 20px 44px rgba(10, 15, 60, 0.26); overflow: hidden; }
+    /* part 1: the outage */
+    #c01-phone { position: absolute; left: 50px; top: 40px; width: 210px; height: 350px; }
+    #c01-nos { position: absolute; left: 50px; top: 218px; width: 210px; text-align: center; font-weight: 800; font-size: 28px; color: #d93a2b; }
+    #c01-num { position: absolute; left: 310px; top: 30px; font-family: "League Gothic", sans-serif; font-size: 230px; line-height: 1; color: #0a0f3c; white-space: nowrap; }
+    #c01-num b { font-weight: 400; color: #c77417; }
+    #c01-sub { position: absolute; left: 318px; top: 262px; font-weight: 800; font-size: 40px; letter-spacing: 0.06em; color: #2e4573; white-space: nowrap; }
+    #c01-chip { position: absolute; left: 318px; top: 330px; height: 60px; padding: 0 22px; border-radius: 14px; background: #ffcc00; color: #0a0f3c; font-weight: 800; font-size: 30px; line-height: 60px; white-space: nowrap; }
+    /* part 2: the suspects */
+    .sus { position: absolute; top: 40px; width: 380px; height: 350px; text-align: center; }
+    .sus svg { width: 230px; height: 230px; }
+    .sus div { font-family: "League Gothic", sans-serif; font-size: 84px; line-height: 1; color: #0a0f3c; }
+    #c01-s1 { left: 50px; } #c01-s2 { left: 510px; }
+    #c01-cy { position: absolute; left: 92px; top: 318px; padding: 8px 16px; border-radius: 12px; background: #0a0f3c; color: #7ef0a8; font-family: "Courier New", monospace; font-weight: 700; font-size: 28px; white-space: nowrap; }
+    .x { position: absolute; top: 40px; width: 300px; height: 300px; }
+    #c01-x1 { left: 90px; } #c01-x2 { left: 550px; }
+    #c01-no { position: absolute; left: 0; top: 150px; width: 940px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 170px; line-height: 1; color: #d93a2b;
+      -webkit-text-stroke: 10px #fff; paint-order: stroke fill; }
+  </style>
+  <div id="root" data-composition-id="c01" data-width="1080" data-height="1920">
+    <div id="c01-a" class="card clip" data-start="0.05" data-duration="3.3">
+      <svg id="c01-phone" viewBox="0 0 210 350">
+        <rect x="10" y="0" width="190" height="350" rx="34" fill="#0a0f3c" />
+        <rect x="24" y="16" width="162" height="318" rx="24" fill="#1d2f57" />
+        <rect id="c01-b1" x="58" y="150" width="18" height="24" rx="4" fill="#fff" />
+        <rect id="c01-b2" x="84" y="132" width="18" height="42" rx="4" fill="#fff" />
+        <rect id="c01-b3" x="110" y="112" width="18" height="62" rx="4" fill="#fff" />
+        <rect id="c01-b4" x="136" y="90" width="18" height="84" rx="4" fill="#fff" />
+      </svg>
+      <div id="c01-nos">NO SERVICE</div>
+      <div id="c01-num"><span id="c01-n">0.0</span><b>M</b></div>
+      <div id="c01-sub">PEOPLE CUT OFF</div>
+      <div id="c01-chip">MTN &middot; 9 DECEMBER</div>
+    </div>
+    <div id="c01-b" class="card clip" data-start="3.35" data-duration="4.2">
+      <div id="c01-s1" class="sus">
+        <svg viewBox="0 0 230 230"><path d="M30 230 C30 120 60 40 115 40 C170 40 200 120 200 230 Z" fill="#0a0f3c" /><ellipse cx="115" cy="128" rx="52" ry="60" fill="#1d2f57" />
+          <rect x="82" y="116" width="22" height="8" rx="4" fill="#7ef0a8" /><rect x="126" y="116" width="22" height="8" rx="4" fill="#7ef0a8" /></svg>
+        <div>HACKERS?</div>
+        <span id="c01-cy">CYBER ATTACK</span>
+      </div>
+      <div id="c01-s2" class="sus">
+        <svg viewBox="0 0 230 230"><path d="M115 30 L215 85 L15 85 Z" fill="#2e4573" /><rect x="30" y="92" width="170" height="14" fill="#2e4573" />
+          <rect x="44" y="112" width="24" height="80" fill="#2e4573" /><rect x="88" y="112" width="24" height="80" fill="#2e4573" /><rect x="118" y="112" width="24" height="80" fill="#2e4573" /><rect x="162" y="112" width="24" height="80" fill="#2e4573" />
+          <rect x="20" y="198" width="190" height="20" fill="#2e4573" /></svg>
+        <div>BANKS?</div>
+      </div>
+      <svg id="c01-x1" class="x" viewBox="0 0 300 300"><path d="M40 40 L260 260 M260 40 L40 260" stroke="#d93a2b" stroke-width="34" stroke-linecap="butt" /></svg>
+      <svg id="c01-x2" class="x" viewBox="0 0 300 300"><path d="M40 40 L260 260 M260 40 L40 260" stroke="#d93a2b" stroke-width="34" stroke-linecap="butt" /></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c01-a", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.05);
+    // the bars fall one by one, then no service
+    ["#c01-b4", "#c01-b3", "#c01-b2", "#c01-b1"].forEach((s, i) => tl.to(s, { opacity: 0.12, duration: 0.12, ease: "power2.in" }, 0.45 + i * 0.16));
+    tl.fromTo("#c01-nos", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 1.15);
+    // the count runs up to 2.8 million as he says it
+    const n = { v: 0 };
+    tl.fromTo("#c01-num", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 0.7);
+    tl.to(n, { v: 2.8, duration: 0.9, ease: "power2.out", onUpdate: () => { document.querySelector("#c01-n").textContent = n.v.toFixed(1); } }, 0.8);
+    tl.fromTo("#c01-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.6);
+    tl.fromTo("#c01-chip", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 2.2);
+    tl.to("#c01-a", { y: -80, opacity: 0, duration: 0.2, ease: "power3.in" }, 3.15);
+    // suspects: hackers, then banks, then "No"
+    tl.fromTo("#c01-b", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 3.35);
+    tl.fromTo("#c01-s1", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 3.45);
+    tl.fromTo("#c01-cy", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 4.5);
+    tl.fromTo("#c01-s2", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 6.0);
+    tl.fromTo(["#c01-x1", "#c01-x2"], { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in", stagger: 0.06 }, 7.2);
+    window.__timelines["c01"] = tl;
+  </script>
+</template>

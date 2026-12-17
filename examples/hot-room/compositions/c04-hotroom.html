@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    .card { position: absolute; left: 70px; top: 195px; width: 940px; height: 430px; background: #fff; border-radius: 34px; box-shadow: 0 20px 44px rgba(10, 15, 60, 0.26); overflow: hidden; }
+    .h { position: absolute; left: 40px; top: 30px; font-family: "League Gothic", sans-serif; font-size: 84px; line-height: 1; color: #0a0f3c; white-space: nowrap; }
+    .h b { font-weight: 400; color: #c77417; }
+    #c04-shop { position: absolute; left: 40px; top: 130px; width: 520px; height: 280px; }
+    #c04-glow { position: absolute; left: 335px; top: 245px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 90, 40, 0.8), rgba(255, 90, 40, 0)); opacity: 0; }
+    #c04-tag { position: absolute; left: 600px; top: 170px; padding: 12px 24px; border-radius: 16px; background: #d93a2b; color: #fff; font-family: "League Gothic", sans-serif; font-size: 72px; line-height: 1; white-space: nowrap; }
+    #c04-mag { position: absolute; left: 600px; top: 236px; width: 150px; height: 150px; }
+    #c04-nf { position: absolute; left: 705px; top: 334px; font-weight: 800; font-size: 30px; color: #2e4573; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="c04" data-width="1080" data-height="1920">
+    <div id="c04-card" class="card clip" data-start="0.05" data-duration="5.05" data-layout-allow-overlap>
+      <div class="h">NOW, <b>YOUR BUSINESS</b></div>
+      <svg id="c04-shop" viewBox="0 0 520 280"><rect x="20" y="70" width="480" height="210" fill="#eef3fb" />
+        <path d="M0 70 L40 0 H480 L520 70 Z" fill="#2e4573" /><path d="M40 0 L20 70 M120 0 L110 70 M200 0 L200 70 M280 0 L290 70 M360 0 L380 70 M440 0 L470 70" stroke="#fff" stroke-width="6" />
+        <rect x="50" y="110" width="200" height="120" rx="8" fill="#b9c6e6" /><rect x="80" y="140" width="60" height="90" fill="#2e4573" /><rect x="160" y="150" width="70" height="40" rx="6" fill="#fff" />
+        <rect id="c04-door" x="300" y="110" width="140" height="170" rx="6" fill="#3a4a78" /><circle cx="420" cy="200" r="8" fill="#ffcc00" /></svg>
+      <div id="c04-glow"></div>
+      <div id="c04-tag">HOT ROOM</div>
+      <svg id="c04-mag" viewBox="0 0 150 150"><circle cx="60" cy="60" r="44" fill="rgba(185,198,230,0.35)" stroke="#0a0f3c" stroke-width="14" /><path d="M92 92 L140 140" stroke="#0a0f3c" stroke-width="20" stroke-linecap="butt" /></svg>
+      <div id="c04-nf">Not found yet</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c04-card", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.05);
+    tl.fromTo("#c04-shop", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.4);
+    // "has a hot room too": the back door glows red
+    tl.to("#c04-door", { attr: { fill: "#d93a2b" }, duration: 0.4 }, 2.5);
+    tl.to("#c04-glow", { opacity: 1, scale: 1.4, duration: 0.5, ease: "power2.out" }, 2.5);
+    tl.to("#c04-glow", { scale: 1.1, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.0);
+    tl.fromTo("#c04-tag", { scale: 0.4, opacity: 0, rotation: 8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.35, ease: "back.out(2)" }, 2.75);
+    // "we just haven't found it yet": a magnifier searches
+    tl.fromTo("#c04-mag", { x: 250, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 3.7);
+    tl.to("#c04-mag", { x: -60, y: -10, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.1);
+    tl.fromTo("#c04-nf", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.75);
+    tl.to("#c04-card", { y: -80, opacity: 0, duration: 0.2, ease: "power3.in" }, 4.9);
+    window.__timelines["c04"] = tl;
+  </script>
+</template>

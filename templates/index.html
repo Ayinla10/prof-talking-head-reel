@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"handle","type":"string","label":"Handle","default":"Prof Tidjani"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f7f9fd; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .host { position: absolute; inset: 0; }
+      /* the speaker: the real recording, fixed in place (it only slides down for split-screen proofs) */
+      #cam-wrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 12; }
+      #cam { position: absolute; left: 0; top: -27px; width: 1080px; height: 1974px; object-fit: cover;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 240px); mask-image: linear-gradient(180deg, transparent 0, #000 240px); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{LEN}}" data-width="1080" data-height="1920">
+      <!-- one fixed background -->
+      <div id="bg" class="host clip" style="z-index:1" data-composition-id="bg" data-composition-src="compositions/bg.html"
+        data-start="0" data-duration="{{LEN}}" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- the speaker (real shot, stabilised, muted); its sound comes from #voice -->
+      <div id="cam-wrap">
+        <video id="cam" class="clip" src="assets/src/edit-stab.mp4" muted playsinline data-layout-allow-occlusion
+          data-start="0" data-duration="{{VID}}" data-track-index="2"></video>
+      </div>
+
+      <!-- scenes -->
+{{SCENES}}
+
+      <!-- captions -->
+      <div id="cap-wrap" style="position:absolute;inset:0;z-index:20">
+      <div id="captions" class="host clip" style="z-index:20" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="{{LEN}}" data-track-index="6" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      </div>
+
+      <!-- voice (cleaned) and an original music bed -->
+      <audio id="voice" class="clip" src="assets/src/edit-stab.mp4" data-start="0" data-duration="{{VID}}" data-track-index="3" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music/bed.mp3" data-start="0" data-duration="{{LEN}}" data-track-index="12" data-volume="1"></audio>
+
+      <!-- sound design (placed by work/sfx.py) -->
+      <!-- SFX:BEGIN -->
+      <!-- SFX:END -->
+    </div>
+    <script>
+      // NORMAL: real shot fixed, cards above the head, captions on the chest.
+      // SPLIT: a proof takes the top half, the shot slides down, captions sit between them.
+      // st1 / st2 / end card cover the whole frame (the shot is hidden underneath).
+      const tl = gsap.timeline({ paused: true });
+      const NORMAL = 170, SPLIT = 486, CAP_SPLIT = -680, D = 0.45;
+      tl.set("#cam-wrap", { y: NORMAL }, 0);
+      tl.set("#cap-wrap", { y: 0 }, 0);
+      {{SPLITS}}.forEach(([a, b]) => {
+        tl.to("#cam-wrap", { y: SPLIT, duration: D, ease: "power3.inOut" }, a);
+        tl.to("#cap-wrap", { y: CAP_SPLIT, duration: D, ease: "power3.inOut" }, a);
+        tl.to("#cam-wrap", { y: NORMAL, duration: D, ease: "power3.inOut" }, b);
+        tl.to("#cap-wrap", { y: 0, duration: D, ease: "power3.inOut" }, b);
+      });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+{
+ "fix": {
+  "13": "You",
+  "17": "some",
+  "46": "it",
+  "193": "falls",
+  "194": "in",
+  "195": "water",
+  "214": "anywhere.",
+  "252": "this",
+  "253": "week.",
+  "266": "each",
+  "267": "one,",
+  "284": "a",
+  "324": "fails",
+  "325": "tomorrow?",
+  "331": "the",
+  "5": "2.8",
+  "107": "2.8"
+ },
+ "merge": [
+  [
+   325,
+   326
+  ],
+  [
+   107,
+   108
+  ],
+  [
+   5,
+   6
+  ]
+ ],
+ "key": [
+  "2.8",
+  "2027",
+  "3",
+  "backup",
+  "comment",
+  "compensate",
+  "cyber",
+  "everything",
+  "failure",
+  "funny",
+  "hackers",
+  "heat",
+  "hot",
+  "kaboom",
+  "laptop",
+  "manually",
+  "million",
+  "mtn",
+  "nca",
+  "password",
+  "phone",
+  "point",
+  "single",
+  "small",
+  "stops",
+  "switch",
+  "three",
+  "tomorrow",
+  "water"
+ ],
+ "last": 92.9,
+ "top": 1560
+}

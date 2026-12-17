@@ -1,0 +1,162 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; overflow: hidden; }
+    #st2-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #2e4573 0%, #1d2f57 45%, #0a0f3c 100%); }
+    #st2-lines { position: absolute; inset: -200px; opacity: 0.07; background-image: repeating-linear-gradient(115deg, #fff 0 2px, transparent 2px 46px); }
+    .kick { position: absolute; left: 0; top: 130px; width: 1080px; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: 0.14em; color: #b9c6e6; }
+    .ttl { position: absolute; left: 0; top: 190px; width: 1080px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 150px; line-height: 0.95; color: #ffb44a; white-space: nowrap; }
+    .bad { color: #ff6b5a; }
+    .num { position: absolute; left: 60px; top: 1420px; width: 960px; display: flex; justify-content: center; gap: 30px; }
+    .dot { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+    /* A: the one person */
+    #st2-a { position: absolute; inset: 0; }
+    #st2-person { position: absolute; left: 370px; top: 470px; width: 340px; height: 460px; }
+    .pw { position: absolute; height: 76px; padding: 0 22px; border-radius: 18px; background: #fff; color: #0a0f3c; font-family: "Courier New", monospace; font-weight: 700; font-size: 40px; line-height: 76px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3); white-space: nowrap; }
+    #st2-plane { position: absolute; left: 0; top: 420px; width: 260px; height: 140px; }
+    #st2-biz { position: absolute; left: 90px; top: 1000px; width: 900px; display: flex; justify-content: space-between; }
+    .biz { width: 200px; height: 200px; border-radius: 30px; background: #fff; position: relative; }
+    .biz svg { width: 200px; height: 200px; }
+    .biz span { position: absolute; left: 0; top: 210px; width: 200px; text-align: center; color: #fff; font-weight: 800; font-size: 28px; }
+    .stop { position: absolute; left: 30px; top: 70px; width: 140px; height: 60px; border-radius: 12px; background: #d93a2b; color: #fff; font-weight: 800; font-size: 28px; line-height: 60px; text-align: center; opacity: 0; }
+    /* B: the one phone */
+    #st2-b { position: absolute; inset: 0; opacity: 0; }
+    #st2-phone { position: absolute; left: 300px; top: 420px; width: 480px; height: 860px; border-radius: 64px; background: #05081f; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), inset 0 0 0 3px #3a4a78; }
+    #st2-scr { position: absolute; left: 20px; top: 20px; width: 440px; height: 820px; border-radius: 46px; overflow: hidden; background: #eef3fb; }
+    #st2-bar { position: absolute; left: 0; top: 0; width: 440px; height: 130px; background: #1f8a4c; color: #fff; font-weight: 800; font-size: 36px; padding: 66px 0 0 30px; }
+    .ct { position: absolute; left: 20px; width: 400px; height: 110px; border-radius: 20px; background: #fff; box-shadow: 0 4px 10px rgba(10, 15, 60, 0.08); }
+    .ct i { position: absolute; left: 18px; top: 18px; width: 74px; height: 74px; border-radius: 50%; background: #b9c6e6; }
+    .ct b { position: absolute; left: 108px; top: 22px; font-size: 32px; font-weight: 800; color: #0a0f3c; white-space: nowrap; }
+    .ct em { position: absolute; left: 108px; top: 64px; font-style: normal; font-size: 28px; font-weight: 600; color: #6b7aa0; white-space: nowrap; }
+    #st2-water { position: absolute; left: -40px; top: 1360px; width: 1160px; height: 600px; }
+    .drop { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #7cc4ff; opacity: 0; }
+    .gone { position: absolute; top: 760px; width: 110px; height: 110px; opacity: 0; }
+    /* C: the one laptop */
+    #st2-c { position: absolute; inset: 0; opacity: 0; }
+    #st2-lap { position: absolute; left: 140px; top: 520px; width: 800px; height: 560px; }
+    .fold { position: absolute; width: 160px; text-align: center; color: #0a0f3c; font-weight: 800; font-size: 28px; }
+    .fold svg { width: 120px; height: 96px; }
+    #st2-nob { position: absolute; left: 300px; top: 1130px; width: 480px; height: 96px; border-radius: 20px; background: #d93a2b; color: #fff; text-align: center; font-weight: 800; font-size: 44px; line-height: 96px; }
+    #st2-boom { position: absolute; left: 90px; top: 380px; width: 900px; height: 900px; opacity: 0; }
+    #st2-kb { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 260px; line-height: 1; color: #fff;
+      -webkit-text-stroke: 14px #d93a2b; paint-order: stroke fill; opacity: 0; }
+    #st2-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="st2" data-width="1080" data-height="1920">
+    <div id="st2-all" class="clip" data-start="0" data-duration="18.6" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-occlusion>
+      <div id="st2-bg"><div id="st2-lines"></div></div>
+      <div id="st2-k" class="kick">MAYBE IT&rsquo;S&hellip;</div>
+      <div id="st2-ta" class="ttl">THE ONE PERSON</div>
+      <div id="st2-ta2" class="ttl bad">EVERYTHING STOPS</div>
+      <div id="st2-tb" class="ttl">THE ONE PHONE</div>
+      <div id="st2-tb2" class="ttl bad">CUSTOMERS GONE</div>
+      <div id="st2-tc" class="ttl">THE ONE LAPTOP</div>
+      <!-- A -->
+      <div id="st2-a">
+        <svg id="st2-person" viewBox="0 0 340 460"><circle cx="170" cy="110" r="90" fill="#ffd9b0" /><path d="M86 90 C90 20 250 20 254 90 C230 60 110 60 86 90 Z" fill="#1b1b22" />
+          <path d="M20 460 C30 270 310 270 320 460 Z" fill="#c77417" /><circle cx="135" cy="110" r="9" fill="#0a0f3c" /><circle cx="205" cy="110" r="9" fill="#0a0f3c" />
+          <path d="M140 150 C160 166 180 166 200 150" stroke="#0a0f3c" stroke-width="7" fill="none" /></svg>
+        <div id="st2-p1" class="pw" style="left:70px;top:500px">&bull;&bull;&bull;&bull;&bull;&bull;</div>
+        <div id="st2-p2" class="pw" style="left:740px;top:540px">&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+        <div id="st2-p3" class="pw" style="left:90px;top:760px">&bull;&bull;&bull;&bull;&bull;</div>
+        <div id="st2-p4" class="pw" style="left:760px;top:790px">&bull;&bull;&bull;&bull;&bull;&bull;</div>
+        <svg id="st2-plane" viewBox="0 0 260 140"><path d="M10 80 L230 60 C255 58 255 80 230 82 L10 96 Z" fill="#fff" /><path d="M120 70 L70 10 L95 8 L170 66 Z M120 90 L70 135 L95 136 L170 86 Z" fill="#b9c6e6" />
+          <path d="M20 82 L0 50 L18 50 L40 80 Z" fill="#b9c6e6" /></svg>
+        <div id="st2-biz">
+          <div class="biz" id="st2-z1"><svg viewBox="0 0 200 200"><path d="M30 80 L50 40 H150 L170 80 Z" fill="#2e4573" /><rect x="40" y="80" width="120" height="80" fill="#b9c6e6" /><rect x="85" y="110" width="30" height="50" fill="#2e4573" /></svg><span>SHOP</span><div class="stop">STOPPED</div></div>
+          <div class="biz" id="st2-z2"><svg viewBox="0 0 200 200"><rect x="55" y="30" width="90" height="140" rx="14" fill="#2e4573" /><rect x="70" y="50" width="60" height="40" rx="6" fill="#b9c6e6" /><g fill="#b9c6e6"><circle cx="80" cy="115" r="8" /><circle cx="100" cy="115" r="8" /><circle cx="120" cy="115" r="8" /><circle cx="80" cy="140" r="8" /><circle cx="100" cy="140" r="8" /><circle cx="120" cy="140" r="8" /></g></svg><span>PAYMENTS</span><div class="stop">STOPPED</div></div>
+          <div class="biz" id="st2-z3"><svg viewBox="0 0 200 200"><rect x="40" y="50" width="120" height="80" rx="8" fill="#2e4573" /><rect x="52" y="62" width="96" height="56" fill="#b9c6e6" /><rect x="25" y="136" width="150" height="16" rx="6" fill="#2e4573" /></svg><span>ACCOUNTS</span><div class="stop">STOPPED</div></div>
+          <div class="biz" id="st2-z4"><svg viewBox="0 0 200 200"><rect x="40" y="60" width="120" height="90" rx="10" fill="#c77417" /><path d="M75 60 V45 C75 35 125 35 125 45 V60" stroke="#c77417" stroke-width="12" fill="none" /><rect x="40" y="95" width="120" height="10" fill="#8a4206" /></svg><span>ORDERS</span><div class="stop">STOPPED</div></div>
+        </div>
+      </div>
+      <!-- B -->
+      <div id="st2-b">
+        <div id="st2-phone"><div id="st2-scr">
+          <div id="st2-bar">Business contacts</div>
+          <div class="ct" style="top:150px"><i></i><b>Ama (customer)</b><em>Order for Friday?</em></div>
+          <div class="ct" style="top:280px"><i style="background:#ffcc80"></i><b>Kofi (supplier)</b><em>Goods arrive Monday</em></div>
+          <div class="ct" style="top:410px"><i style="background:#a5e0b8"></i><b>Mrs Mensah</b><em>Sent the payment</em></div>
+          <div class="ct" style="top:540px"><i style="background:#f4b4ab"></i><b>Customers group</b><em>New stock today!</em></div>
+          <div class="ct" style="top:670px"><i></i><b>Yaw (delivery)</b><em>On my way</em></div>
+        </div></div>
+        <svg id="st2-water" viewBox="0 0 1160 600"><path d="M0 60 Q 72 0 145 60 T 290 60 T 435 60 T 580 60 T 725 60 T 870 60 T 1015 60 T 1160 60 V600 H0 Z" fill="#1f6fd1" opacity="0.92" />
+          <path d="M0 110 Q 72 60 145 110 T 290 110 T 435 110 T 580 110 T 725 110 T 870 110 T 1015 110 T 1160 110 V600 H0 Z" fill="#164fa0" /></svg>
+        <div class="drop" id="st2-d1" style="left:420px;top:1340px"></div><div class="drop" id="st2-d2" style="left:520px;top:1340px"></div><div class="drop" id="st2-d3" style="left:620px;top:1340px"></div>
+        <svg class="gone" id="st2-g1" style="left:150px" viewBox="0 0 110 110"><circle cx="55" cy="38" r="24" fill="#fff" /><path d="M10 110 C14 70 96 70 100 110 Z" fill="#fff" /></svg>
+        <svg class="gone" id="st2-g2" style="left:820px" viewBox="0 0 110 110"><circle cx="55" cy="38" r="24" fill="#fff" /><path d="M10 110 C14 70 96 70 100 110 Z" fill="#fff" /></svg>
+        <svg class="gone" id="st2-g3" style="left:80px;top:1000px" viewBox="0 0 110 110"><circle cx="55" cy="38" r="24" fill="#fff" /><path d="M10 110 C14 70 96 70 100 110 Z" fill="#fff" /></svg>
+        <svg class="gone" id="st2-g4" style="left:890px;top:1000px" viewBox="0 0 110 110"><circle cx="55" cy="38" r="24" fill="#fff" /><path d="M10 110 C14 70 96 70 100 110 Z" fill="#fff" /></svg>
+      </div>
+      <!-- C -->
+      <div id="st2-c">
+        <svg id="st2-lap" viewBox="0 0 800 560"><rect x="80" y="0" width="640" height="440" rx="26" fill="#05081f" /><rect x="104" y="24" width="592" height="392" rx="10" fill="#eef3fb" />
+          <path d="M0 470 H800 L760 540 C755 552 745 560 730 560 H70 C55 560 45 552 40 540 Z" fill="#3a4a78" /></svg>
+        <div class="fold" id="st2-f1" style="left:270px;top:575px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#c77417" /></svg>ACCOUNTS</div>
+        <div class="fold" id="st2-f2" style="left:450px;top:575px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#2e4573" /></svg>INVOICES</div>
+        <div class="fold" id="st2-f3" style="left:630px;top:575px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#22a55a" /></svg>CUSTOMERS</div>
+        <div class="fold" id="st2-f4" style="left:360px;top:745px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#8a4206" /></svg>PAYROLL</div>
+        <div class="fold" id="st2-f5" style="left:540px;top:745px"><svg viewBox="0 0 150 120"><path d="M0 20 C0 10 8 6 16 6 H56 L70 22 H134 C142 22 150 28 150 36 V108 C150 114 144 120 136 120 H14 C6 120 0 114 0 106 Z" fill="#3a4a78" /></svg>TAX</div>
+        <div id="st2-nob">BACKUP: NONE</div>
+        <svg id="st2-boom" viewBox="0 0 900 900"><path d="M450 20 L520 300 L760 120 L620 360 L880 420 L620 500 L780 760 L520 600 L450 880 L380 600 L120 760 L280 500 L20 420 L280 360 L140 120 L380 300 Z" fill="#ffb43c" />
+          <path d="M450 160 L500 340 L650 240 L570 400 L740 430 L570 480 L660 640 L500 540 L450 720 L400 540 L240 640 L330 480 L160 430 L330 400 L250 240 L400 340 Z" fill="#d93a2b" /></svg>
+        <div id="st2-kb">KABOOM!</div>
+      </div>
+      <div class="num"><div class="dot" id="st2-n1"></div><div class="dot" id="st2-n2"></div><div class="dot" id="st2-n3"></div></div>
+      <div id="st2-flash"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = (s, at) => tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, at);
+    const OUT = (s, at) => tl.to(s, { opacity: 0, duration: 0.2, ease: "power2.in" }, at);
+    tl.fromTo("#st2-all", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0);
+    // A (43.4): the one person who knows every password
+    IN("#st2-k", 0.1); IN("#st2-ta", 0.45);
+    tl.to("#st2-n1", { background: "#ffb44a", scale: 1.3, duration: 0.2 }, 0.3);
+    tl.fromTo("#st2-person", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.6);
+    ["#st2-p1", "#st2-p2", "#st2-p3", "#st2-p4"].forEach((s, i) => tl.fromTo(s, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 2.5 + i * 0.13));
+    tl.to(["#st2-p1", "#st2-p2", "#st2-p3", "#st2-p4"], { y: -12, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut", stagger: 0.1 }, 3.1);
+    // "that person travels": the plane takes them and the passwords away
+    tl.fromTo("#st2-plane", { x: -300, y: 0 }, { x: 410, y: 20, duration: 0.5, ease: "power2.out" }, 4.2);
+    tl.to(["#st2-person", "#st2-p1", "#st2-p2", "#st2-p3", "#st2-p4"], { x: 900, y: -500, scale: 0.2, opacity: 0, duration: 0.6, ease: "power2.in" }, 4.7);
+    tl.to("#st2-plane", { x: 1300, y: -520, scale: 0.4, duration: 0.6, ease: "power2.in" }, 4.7);
+    OUT(["#st2-k", "#st2-ta"], 4.9);
+    ["#st2-z1", "#st2-z2", "#st2-z3", "#st2-z4"].forEach((s, i) => tl.fromTo(s, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 4.6 + i * 0.08));
+    // "everything stops"
+    tl.fromTo("#st2-ta2", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 5.25);
+    tl.to(".biz", { filter: "grayscale(1)", opacity: 0.55, duration: 0.3, stagger: 0.06 }, 5.3);
+    tl.to(".stop", { opacity: 1, duration: 0.15, stagger: 0.06 }, 5.35);
+    OUT(["#st2-a", "#st2-ta2"], 6.35);
+    // B (49.9): the one phone with all the business contacts
+    tl.to("#st2-n2", { background: "#ffb44a", scale: 1.3, duration: 0.2 }, 6.55);
+    tl.to("#st2-b", { opacity: 1, duration: 0.25 }, 6.55);
+    IN("#st2-tb", 6.6);
+    tl.fromTo("#st2-phone", { y: 300, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "expo.out" }, 6.7);
+    tl.fromTo(".ct", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "expo.out", stagger: 0.25 }, 8.2);
+    // "that falls in water"
+    tl.fromTo("#st2-water", { y: 400 }, { y: 0, duration: 0.5, ease: "power2.out" }, 10.4);
+    tl.to("#st2-phone", { y: 1100, rotation: -24, duration: 0.6, ease: "power2.in" }, 11.0);
+    ["#st2-d1", "#st2-d2", "#st2-d3"].forEach((s, i) => tl.set(s, { opacity: 1 }, 11.5) && tl.to(s, { opacity: 0, y: -260 + i * 40, x: (i - 1) * 160, duration: 0.6, ease: "power2.out" }, 11.5));
+    tl.to("#st2-water", { y: -20, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.5);
+    // "and your customers go with it"
+    OUT("#st2-tb", 12.1);
+    tl.fromTo("#st2-tb2", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 12.3);
+    ["#st2-g1", "#st2-g2", "#st2-g3", "#st2-g4"].forEach((s, i) => tl.set(s, { opacity: 0.9 }, 12.4 + i * 0.12) && tl.to(s, { opacity: 0, x: (i % 2 ? 200 : -200), y: -120, duration: 0.9, ease: "power1.in" }, 12.4 + i * 0.12));
+    OUT(["#st2-b", "#st2-tb2"], 13.3);
+    // C (56.8): the one laptop with all your accounts and no backup
+    tl.to("#st2-n3", { background: "#ffb44a", scale: 1.3, duration: 0.2 }, 13.5);
+    tl.to("#st2-c", { opacity: 1, duration: 0.25 }, 13.5);
+    IN("#st2-tc", 13.55);
+    tl.fromTo("#st2-lap", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 13.7);
+    ["#st2-f1", "#st2-f2", "#st2-f3", "#st2-f4", "#st2-f5"].forEach((s, i) => tl.fromTo(s, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 14.6 + i * 0.12));
+    tl.fromTo("#st2-nob", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 16.2);
+    tl.to("#st2-nob", { x: 8, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 16.5);
+    // "and it just went kaboom"
+    tl.to(["#st2-lap", ".fold", "#st2-nob", "#st2-tc"], { x: (i) => (i % 2 ? 300 : -300), y: (i) => -200 + i * 60, rotation: (i) => (i % 2 ? 40 : -40), opacity: 0, duration: 0.5, ease: "power2.out" }, 17.65);
+    tl.set("#st2-flash", { opacity: 0.9 }, 17.6); tl.to("#st2-flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 17.62);
+    tl.fromTo("#st2-boom", { scale: 0.2, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 17.6);
+    tl.fromTo("#st2-kb", { scale: 0.3, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.3, ease: "back.out(2.5)" }, 17.7);
+    tl.to("#st2-all", { opacity: 0, duration: 0.2, ease: "power2.in" }, 18.38);
+    window.__timelines["st2"] = tl;
+  </script>
+</template>
